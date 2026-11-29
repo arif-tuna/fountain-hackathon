@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focess — Focus to Success</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg:#f5f4fb; --card:#fff; --ink:#1b1930; --muted:#6c6884; --line:#e8e6f2;
+    --brand:#5b3df5; --brand2:#8b6cff; --brandSoft:#eeeaff;
+    --ok:#16a34a; --okSoft:#e7f7ec; --warn:#f59e0b; --warnSoft:#fff4e0;
+    --bad:#ef4444; --badSoft:#fdecec; --sleep:#8b5cf6; --sleepSoft:#f1ebff;
+    --r:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+  button{font-family:inherit;cursor:pointer;border:none}
+  select,input{font-family:inherit}
+
+  /* Üst bar */
+  header{position:sticky;top:0;z-index:20;background:rgba(245,244,251,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .bar{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:14px 20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.5px}
+  .logo .dot{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff;font-size:18px}
+  .logo small{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:0}
+  nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+  nav button{background:transparent;color:var(--muted);padding:9px 14px;border-radius:12px;font-weight:600;font-size:14px}
+  nav button.active{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .quota{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;cursor:pointer}
+  .quota .q-bar{width:70px;height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+  .quota .q-bar i{display:block;height:100%;background:var(--brand)}
+  .pro-badge{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;padding:3px 9px;border-radius:999px;font-size:12px}
+
+  main{max-width:1180px;margin:0 auto;padding:26px 20px 60px}
+  .tab{display:none}
+  .tab.active{display:block}
+  h1{font-size:30px;letter-spacing:-.8px;margin-bottom:6px}
+  h2{font-size:20px;letter-spacing:-.4px;margin-bottom:14px}
+  .sub{color:var(--muted);margin-bottom:22px}
+  .card{background:var(--card);border-radius:var(--r);padding:22px;box-shadow:0 1px 2px rgba(20,10,60,.04),0 8px 24px rgba(20,10,60,.04);border:1px solid var(--line)}
+  .grid{display:grid;gap:18px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}.live-grid{grid-template-columns:1fr!important}}
+  @media(max-width:560px){.g2,.g3,.g4{grid-template-columns:1fr}nav button{padding:8px 9px;font-size:13px}}
+
+  .btn{background:var(--brand);color:#fff;padding:13px 20px;border-radius:14px;font-weight:700;font-size:15px;transition:.15s}
+  .btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .btn.ghost{background:var(--brandSoft);color:var(--brand)}
+  .btn.dark{background:var(--ink)}
+  .btn.red{background:var(--bad)}
+  .btn.sm{padding:9px 14px;font-size:13px;border-radius:11px}
+  .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+  label.f{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:14px 0 6px}
+  select.f{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);font-size:15px;background:#fff}
+  .seg{display:flex;background:var(--bg);border-radius:14px;padding:4px;gap:4px}
+  .seg button{flex:1;padding:11px;border-radius:11px;background:transparent;font-weight:700;color:var(--muted)}
+  .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+
+  /* Hero */
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:stretch}
+  @media(max-width:900px){.hero{grid-template-columns:1fr}}
+  .hero-card{background:linear-gradient(135deg,#2a1a8f,var(--brand) 55%,var(--brand2));color:#fff;border-radius:24px;padding:32px;position:relative;overflow:hidden}
+  .hero-card h1{font-size:36px;color:#fff}
+  .hero-card p{opacity:.88;margin:10px 0 22px;line-height:1.55;max-width:480px}
+  .hero-card .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .hero-card .chip{background:rgba(255,255,255,.16);padding:7px 12px;border-radius:999px;font-size:13px;font-weight:600}
+  .hero-card .glow{position:absolute;right:-60px;bottom:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.12)}
+
+  /* Canlı oturum */
+  .live-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+  .cam-wrap{position:relative;border-radius:20px;overflow:hidden;background:#0f0d1d;aspect-ratio:4/3;border:5px solid var(--ok);transition:border-color .3s}
+  .cam-wrap video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+  .cam-wrap .sim{position:absolute;inset:0;display:none;place-items:center;color:#cfc9ff;text-align:center;font-weight:600;padding:20px}
+  .cam-wrap .privacy{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:6px 10px;border-radius:999px}
+  .cam-wrap .calib{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(91,61,245,.92);color:#fff;font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;display:none;white-space:nowrap}
+  .status-pill{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;font-weight:800;font-size:18px}
+  .status-pill .led{width:12px;height:12px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px rgba(0,0,0,.05)}
+  .st-focused{background:var(--okSoft);color:var(--ok)}
+  .st-distracted{background:var(--warnSoft);color:#c27803}
+  .st-away{background:var(--badSoft);color:var(--bad)}
+  .st-sleepy{background:var(--sleepSoft);color:var(--sleep)}
+  .big{font-size:44px;font-weight:800;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
+  .stat{background:var(--bg);border-radius:14px;padding:14px}
+  .stat .k{font-size:12px;color:var(--muted);font-weight:600}
+  .stat .v{font-size:22px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
+  .debug{font-size:12px;color:var(--muted);margin-top:10px;font-variant-numeric:tabular-nums}
+
+  /* Toast */
+  #toast{position:fixed;top:84px;left:50%;transform:translateX(-50%) translateY(-20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;padding:14px 22px;border-radius:14px;font-weight:700;z-index:60;transition:.3s;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* Modal */
+  .modal{position:fixed;inset:0;background:rgba(20,15,45,.5);display:none;align-items:flex-start;justify-content:center;z-index:50;overflow:auto;padding:40px 16px}
+  .modal.show{display:flex}
+  .modal .card{width:100%;max-width:860px}
+  .x{float:right;background:var(--bg);width:36px;height:36px;border-radius:10px;font-size:18px}
+
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;color:var(--muted);font-weight:600;font-size:12px;padding:10px 8px;border-bottom:1px solid var(--line)}
+  td{padding:12px 8px;border-bottom:1px solid var(--line)}
+  tr.click{cursor:pointer}
+  tr.click:hover td{background:var(--bg)}
+  .tag{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;background:var(--brandSoft);color:var(--brand)}
+  .tag.exam{background:#fff0f6;color:#d6336c}
+  .score{font-weight:800}
+  .empty{color:var(--muted);text-align:center;padding:40px 10px}
+
+  /* Fiyat */
+  .price{position:relative}
+  .price.hl{border:2px solid var(--brand)}
+  .price .ribbon{position:absolute;top:-12px;right:18px;background:var(--brand);color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
+  .price .amt{font-size:38px;font-weight:800;letter-spacing:-1px;margin:10px 0 2px}
+  .price .amt small{font-size:15px;color:var(--muted);font-weight:600}
+  .price ul{list-style:none;margin:16px 0 20px;display:grid;gap:9px;font-size:14px}
+  .price li::before{content:"✓ ";color:var(--ok);font-weight:800}
+  .codebox{font-family:ui-monospace,monospace;font-size:22px;font-weight:800;letter-spacing:2px;background:var(--bg);padding:12px 16px;border-radius:12px;display:inline-block}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
+  .legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+  .strip{display:flex;height:22px;border-radius:8px;overflow:hidden;margin-top:12px;background:var(--line)}
+  .strip i{display:block;height:100%}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="logo"><div class="dot">◎</div><div>Focess<small>Focus to Success</small></div></div>
+    <nav>
+      <button data-tab="study" class="active">Çalış</button>
+      <button data-tab="history">Geçmiş</button>
+      <button data-tab="routine">Sınav rutini</button>
+      <button data-tab="report">Veli / Koç</button>
+      <button data-tab="pro">Pro</button>
+    </nav>
+    <div class="quota" id="quotaPill" title="Aylık ücretsiz kota"></div>
+  </div>
+</header>
+
+<main>
+  <!-- ============ ÇALIŞ ============ -->
+  <section class="tab active" id="tab-study">
+    <div id="setupView">
+      <div class="hero">
+        <div class="hero-card">
+          <div class="glow"></div>
+          <h1>Odaklan, ölç, kazan.</h1>
+          <p>Focess kameranla çalışırken odağını takip eder: masadan kalktığında, dikkatin dağıldığında ya da uykun geldiğinde seni uyarır. Oturum sonunda gerçek odak skorunu görürsün.</p>
+          <div class="chips">
+            <span class="chip">🔒 Görüntü cihazından çıkmaz</span>
+            <span class="chip">🎯 Canlı odak skoru</span>
+            <span class="chip">📝 TYT / AYT deneme modu</span>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Yeni oturum</h2>
+          <div class="seg" id="modeSeg">
+            <button data-mode="study" class="on">📚 Normal çalışma</button>
+            <button data-mode="exam">📝 Test / Deneme</button>
+          </div>
+          <div id="studyOpts">
+            <label class="f">Ders</label>
+            <select class="f" id="subject">
+              <optgroup label="TYT">
+                <option>TYT Matematik</option><option>TYT Türkçe</option><option>TYT Fen</option><option>TYT Sosyal</option>
+              </optgroup>
+              <optgroup label="AYT">
+                <option>AYT Matematik</option><option>Fizik</option><option>Kimya</option><option>Biyoloji</option>
+                <option>Edebiyat</option><option>Tarih</option><option>Coğrafya</option>
+              </optgroup>
+              <option>Paragraf / Problem</option>
+              <option>🔀 Karışık</option>
+            </select>
+            <label class="f">Süre</label>
+            <div class="seg" id="timeSeg">
+              <button data-time="free" class="on">⏱️ Kronometre</button>
+              <button data-time="timer">⏳ Süre belirle</button>
+            </div>
+            <div id="timerOpts" style="display:none">
+              <label class="f">Kaç dakika çalışacaksın?</label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <input class="f" type="number" id="studyMin" min="1" max="600" value="50" style="width:110px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);font-size:15px">
+                <button class="btn ghost sm" data-preset="25">25 dk</button>
+                <button class="btn ghost sm" data-preset="50">50 dk</button>
+                <button class="btn ghost sm" data-preset="90">90 dk</button>
+              </div>
+            </div>
+          </div>
+          <div id="examOpts" style="display:none">
+            <label class="f">Test</label>
+            <select class="f" id="examType"></select>
+            <label class="f">Süre (dakika) — önerilen süre, değiştirebilirsin</label>
+            <input class="f" type="number" id="examMin" min="1" max="300" style="width:110px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);font-size:15px">
+          </div>
+          <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+            <button class="btn" id="startCam" style="flex:1">📷 Kamerayla başlat</button>
+            <button class="btn ghost" id="startSim" title="Kamera yoksa sunum için simülasyon">🎬 Kamerasız demo</button>
+          </div>
+          <p class="debug" id="loadMsg"></p>
+        </div>
+      </div>
+
+      <div class="grid g4" style="margin-top:18px" id="homeStats"></div>
+    </div>
+
+    <div id="liveView" style="display:none">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+        <div>
+          <h1 id="liveTitle">Oturum</h1>
+          <div class="sub" style="margin:0" id="liveSub"></div>
+        </div>
+        <button class="btn red" id="stopBtn">■ Oturumu bitir</button>
+      </div>
+      <div class="live-grid">
+        <div>
+          <div class="cam-wrap" id="camWrap">
+            <video id="video" autoplay playsinline muted></video>
+            <div class="sim" id="simBox">🎬 Kamerasız demo modu<br><small style="opacity:.7">Odak durumları simüle ediliyor</small></div>
+            <div class="calib" id="calib">Kalibrasyon — ekrana düz bak</div>
+            <div class="privacy">🔒 Görüntü sadece bu cihazda işleniyor</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="status-pill st-focused" id="statusPill"><span class="led"></span><span id="statusText">Odaklı</span></div>
+          <div style="margin-top:18px;color:var(--muted);font-weight:600;font-size:13px" id="timerLabel">Geçen süre</div>
+          <div class="big" id="timer">00:00</div>
+          <div class="grid g2" style="margin-top:14px;gap:10px">
+            <div class="stat"><div class="k">Odak skoru</div><div class="v" id="liveScore">100%</div></div>
+            <div class="stat"><div class="k">Odaklı süre</div><div class="v" id="liveFocused">00:00</div></div>
+            <div class="stat"><div class="k" id="violLabel">Uyarı</div><div class="v" id="liveViol">0</div></div>
+            <div class="stat"><div class="k">Bu ay kalan</div><div class="v" id="liveQuota">—</div></div>
+          </div>
+          <div style="height:120px;margin-top:14px"><canvas id="liveChart"></canvas></div>
+          <div class="debug" id="debug"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GEÇMİŞ ============ -->
+  <section class="tab" id="tab-history">
+    <h1>Geçmiş oturumlar</h1>
+    <p class="sub">Bir oturuma tıklayarak detaylı özetini görebilirsin.</p>
+    <div class="card"><div id="historyTable"></div></div>
+  </section>
+
+  <!-- ============ VELİ / KOÇ ============ -->
+  <section class="tab" id="tab-report">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px">
+      <div>
+        <h1>Veli / Koç</h1>
+        <p class="sub" style="margin:0">Öğrencinin ilerlemesini takip eden ekranlar.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <div class="seg" id="roleSeg" style="min-width:300px">
+          <button data-role="parent" class="on">👪 Veli görünümü</button>
+          <button data-role="coach">🎓 Koç paneli</button>
+        </div>
+        <button class="btn ghost sm" id="seedBtn">➕ Demo verisi</button>
+        <button class="btn ghost sm" id="clearBtn">🗑️ Temizle</button>
+      </div>
+    </div>
+
+    <!-- VELİ GÖRÜNÜMÜ -->
+    <div id="parentView">
+      <div class="card" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px">
+        <div style="width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff;font-size:24px">🎓</div>
+        <div style="flex:1;min-width:200px">
+          <div style="font-weight:800;font-size:18px">Öğrenciniz</div>
+          <div style="color:var(--muted);font-size:14px" id="parentMeta"></div>
+        </div>
+        <div id="parentBadge"></div>
+      </div>
+      <div class="card" style="margin-bottom:18px">
+        <h2>📋 Bu haftanın özeti</h2>
+        <div id="weekSummary" style="display:grid;gap:10px"></div>
+      </div>
+      <div class="grid g4" id="repStats"></div>
+      <div class="grid g2" style="margin-top:18px">
+        <div class="card"><h2>Günlük çalışma (saat)</h2><div style="height:240px"><canvas id="dayChart"></canvas></div></div>
+        <div class="card"><h2>Derslere göre (dakika)</h2><div style="height:240px"><canvas id="subjChart"></canvas></div></div>
+      </div>
+      <div class="grid g2" style="margin-top:18px">
+        <div class="card"><h2>📈 Deneme net gelişimi</h2><div style="height:240px"><canvas id="netChart"></canvas></div></div>
+        <div class="card"><h2>Bu haftaki denemeler</h2><div id="examList"></div></div>
+      </div>
+      <div class="grid g2" style="margin-top:18px">
+        <div class="card">
+          <h2>Bağlantılar</h2>
+          <p style="color:var(--muted);font-size:14px">Öğrenci kodu — veli ve koç bu kodla bağlanır, öğrenci onaylar.</p>
+          <div class="codebox" style="margin:12px 0" id="studentCode"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn sm" id="addParent">👪 Veli ekle</button>
+            <button class="btn sm dark" id="addCoach">🎓 Koç ekle</button>
+          </div>
+          <div id="links" style="margin-top:14px;font-size:14px"></div>
+        </div>
+        <div class="card"><h2>🌙 Sınav rutini</h2><div id="parentRoutine"></div></div>
+      </div>
+    </div>
+
+    <!-- KOÇ PANELİ -->
+    <div id="coachView" style="display:none">
+      <div id="coachList">
+      <div class="grid g4" id="coachStats"></div>
+      <div class="card" style="margin-top:18px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+          <h2 style="margin:0">Öğrencilerim</h2>
+          <div style="display:flex;gap:8px">
+            <input id="coachCode" placeholder="Öğrenci kodu (FCS-XXXX)" style="padding:9px 12px;border-radius:11px;border:1px solid var(--line);font-size:14px;width:200px">
+            <button class="btn sm" id="coachAdd">➕ Öğrenci ekle</button>
+          </div>
+        </div>
+        <div id="coachTable"></div>
+      </div>
+      <div class="card" style="margin-top:18px" id="coachDetail"></div>
+      </div>
+      <div id="coachPage" style="display:none"></div>
+    </div>
+  </section>
+
+  <!-- ============ SINAV RUTİNİ ============ -->
+  <section class="tab" id="tab-routine">
+    <h1>Sınav rutini</h1>
+    <p class="sub">Sınav öncesi uyku, kahvaltı, kafein ve saatin netlerine etkisi — gelişim trendinden arındırılmış olarak.</p>
+    <div id="routineBody"></div>
+  </section>
+
+  <!-- ============ PRO ============ -->
+  <section class="tab" id="tab-pro">
+    <h1>Planlar</h1>
+    <p class="sub">Ücretsiz planda her ay 8 saat odak takibi. Kota her ayın 1'inde yenilenir.</p>
+    <div class="card" style="margin-bottom:18px">
+      <div style="display:flex;justify-content:space-between;font-weight:700"><span>Bu ayki kullanım</span><span id="proUsage"></span></div>
+      <div class="strip" style="height:12px"><i id="proBar" style="background:var(--brand)"></i></div>
+    </div>
+    <div class="grid g4" id="plans"></div>
+    <p class="debug" style="margin-top:14px">Demo notu: ödeme gerçek değildir, sunucu olmadığı için kota ve abonelik bu tarayıcıda saklanır.</p>
+  </section>
+</main>
+
+<!-- Özet modalı -->
+<div class="modal" id="summaryModal">
+  <div class="card">
+    <button class="x" id="closeSummary">✕</button>
+    <h1 id="sumTitle">Oturum özeti</h1>
+    <p class="sub" id="sumSub"></p>
+    <div class="grid g4" id="sumStats"></div>
+    <div id="sumResults" style="display:none;margin-top:18px;background:var(--brandSoft);border-radius:16px;padding:18px"></div>
+    <h2 style="margin-top:22px">Zaman çizgisi</h2>
+    <div class="strip" id="sumStrip"></div>
+    <div class="legend">
+      <span style="--c:var(--ok)">Odaklı</span><span style="--c:var(--warn)">Dikkat dağınık</span>
+      <span style="--c:var(--bad)">Masadan kalktı</span><span style="--c:var(--sleep)">Uykulu</span>
+    </div>
+    <div style="height:230px;margin-top:18px"><canvas id="sumChart"></canvas></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script type="module">
+/* =====================================================
+   AYARLAR — eşikleri buradan değiştirebilirsin
+   ===================================================== */
+const AWAY_MS        = 3000;  // yüz bu kadar süre yoksa → "masadan kalktı"
+const DISTRACT_MS    = 5000;  // kafa bu kadar süre çevrikse → "dikkat dağınık"
+const SLEEPY_MS      = 2000;  // gözler bu kadar süre kapalıysa → "uykulu"
+const YAW_LIMIT      = 30;    // yana dönme sınırı (derece)
+const PITCH_LIMIT    = 25;    // aşağı/yukarı bakma sınırı (derece)
+const EYE_CLOSED     = 0.55;  // göz kapanma skoru eşiği (0-1)
+const CALIB_MS       = 2000;  // başlangıçta "düz bakış" kalibrasyon süresi
+const EXAM_MIN       = { TYT: 165, AYT: 180 };
+const EXAM_Q         = { TYT: 120, AYT: 80 };   // soru sayısı (AYT: tek alan, ör. Sayısal 40 Mat + 40 Fen)
+// Branş denemeleri: [ad, önerilen dakika, soru sayısı] — buradan değiştirebilirsin
+const BRANS = [
+  ['TYT Türkçe',40,40], ['TYT Matematik',45,40], ['TYT Fen',25,20], ['TYT Sosyal',20,20],
+  ['AYT Matematik',60,40], ['AYT Fizik',25,14], ['AYT Kimya',20,13], ['AYT Biyoloji',20,13],
+  ['AYT Edebiyat',30,24], ['AYT Tarih',15,10], ['AYT Coğrafya',10,6], ['YDT İngilizce',120,80],
+];
+
+/* Fiyat ayarları */
+const FREE_QUOTA_HOURS = 8;
+const PRICE_MONTHLY    = 149;
+const PRICE_UNTIL_YKS  = 679;
+const PRICE_COACH      = 99;
+
+/* =====================================================
+   Yardımcılar
+   ===================================================== */
+const $ = id => document.getElementById(id);
+const STATUS = {
+  focused:    { code:'f', text:'Odaklı',          cls:'st-focused',    color:'#16a34a' },
+  distracted: { code:'d', text:'Dikkat dağınık',  cls:'st-distracted', color:'#f59e0b' },
+  away:       { code:'a', text:'Masadan kalktı',  cls:'st-away',       color:'#ef4444' },
+  sleepy:     { code:'s', text:'Uykulu',          cls:'st-sleepy',     color:'#8b5cf6' },
+};
+const CODE2 = { f:'focused', d:'distracted', a:'away', s:'sleepy' };
+const ALERT_MSG = {
+  distracted:'👀 Dikkatin dağıldı — ekrana dön!',
+  away:'🚶 Masadan kalktın — oturum devam ediyor',
+  sleepy:'😴 Uykun mu geldi? Kısa bir mola ver ya da su iç',
+};
+const pad = n => String(n).padStart(2,'0');
+function fmt(sec){ sec=Math.max(0,Math.round(sec)); const h=Math.floor(sec/3600), m=Math.floor(sec%3600/60), s=sec%60; return h? `${h}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`; }
+function fmtHM(sec){ const h=Math.floor(sec/3600), m=Math.round(sec%3600/60); return h? `${h}s ${m}dk` : `${m}dk`; }
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2600); }
+function beep(){ try{ const c=new (window.AudioContext||window.webkitAudioContext)(); const o=c.createOscillator(), g=c.createGain(); o.frequency.value=880; g.gain.value=.08; o.connect(g); g.connect(c.destination); o.start(); setTimeout(()=>{o.stop();c.close()},220);}catch(e){} }
+
+/* =====================================================
+   Veri (localStorage)
+   ===================================================== */
+const LS = {
+  get(k,d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const getSessions = () => LS.get('focess_sessions', []);
+const saveSessions = s => LS.set('focess_sessions', s);
+const isPro = () => LS.get('focess_pro', null);
+function usedThisMonth(){
+  const now=new Date();
+  return getSessions().filter(s=>{ const d=new Date(s.date); return d.getMonth()===now.getMonth() && d.getFullYear()===now.getFullYear() && !s.demo; })
+    .reduce((a,s)=>a+s.duration,0);
+}
+function studentCode(){ let c=LS.get('focess_code',null); if(!c){ c='FCS-'+Math.random().toString(36).slice(2,6).toUpperCase(); LS.set('focess_code',c);} return c; }
+
+/* =====================================================
+   Sekmeler
+   ===================================================== */
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function showTab(name){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active', b.dataset.tab===name));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.id==='tab-'+name));
+  if(name==='history') renderHistory();
+  if(name==='report') renderReport();
+  if(name==='routine') renderRoutine();
+  if(name==='pro') renderPro();
+  if(name==='study') renderHome();
+}
+$('quotaPill').addEventListener('click',()=>showTab('pro'));
+
+function renderQuota(){
+  const p=$('quotaPill');
+  if(isPro()){ p.innerHTML=`<span class="pro-badge">PRO</span> Sınırsız`; return; }
+  const used=usedThisMonth(), max=FREE_QUOTA_HOURS*3600, pct=Math.min(100,used/max*100);
+  p.innerHTML=`Bu ay ${fmtHM(used)} / ${FREE_QUOTA_HOURS}s <span class="q-bar"><i style="width:${pct}%"></i></span>`;
+}
+
+/* =====================================================
+   Ana sayfa
+   ===================================================== */
+let mode='study';
+document.querySelectorAll('#modeSeg button').forEach(b=>b.addEventListener('click',()=>{
+  mode=b.dataset.mode;
+  document.querySelectorAll('#modeSeg button').forEach(x=>x.classList.toggle('on',x===b));
+  $('studyOpts').style.display = mode==='study'?'block':'none';
+  $('examOpts').style.display  = mode==='exam'?'block':'none';
+}));
+
+// Normal çalışma: kronometre / süre belirle
+let timeMode='free';
+document.querySelectorAll('#timeSeg button').forEach(b=>b.addEventListener('click',()=>{
+  timeMode=b.dataset.time;
+  document.querySelectorAll('#timeSeg button').forEach(x=>x.classList.toggle('on',x===b));
+  $('timerOpts').style.display = timeMode==='timer'?'block':'none';
+}));
+document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{ $('studyMin').value=b.dataset.preset; }));
+
+// Test listesi: TYT, AYT ve tüm branş denemeleri tek listede
+$('examType').innerHTML =
+  `<optgroup label="Genel deneme">
+     <option value="TYT" data-min="${EXAM_MIN.TYT}" data-q="${EXAM_Q.TYT}">TYT Denemesi — ${EXAM_Q.TYT} soru · ${EXAM_MIN.TYT} dk</option>
+     <option value="AYT" data-min="${EXAM_MIN.AYT}" data-q="${EXAM_Q.AYT}">AYT Denemesi — ${EXAM_Q.AYT} soru · ${EXAM_MIN.AYT} dk</option>
+   </optgroup>
+   <optgroup label="Branş denemeleri">
+     ${BRANS.map(([n,m,q])=>`<option value="B:${n}" data-min="${m}" data-q="${q}">${n} Branş Denemesi — ${q} soru · ${m} dk</option>`).join('')}
+   </optgroup>`;
+$('examMin').value = EXAM_MIN.TYT;
+$('examType').addEventListener('change',()=>{ $('examMin').value = $('examType').selectedOptions[0].dataset.min; });
+
+function renderHome(){
+  const ss=getSessions();
+  const today=new Date().toDateString();
+  const todays=ss.filter(s=>new Date(s.date).toDateString()===today);
+  const tot=todays.reduce((a,s)=>a+s.duration,0), foc=todays.reduce((a,s)=>a+s.focused,0);
+  const avg = ss.length? Math.round(ss.reduce((a,s)=>a+s.score,0)/ss.length) : 0;
+  $('homeStats').innerHTML = [
+    ['Bugün çalışma', fmtHM(tot)],
+    ['Bugün odaklı süre', fmtHM(foc)],
+    ['Genel odak skoru', ss.length? avg+'%' : '—'],
+    ['Toplam oturum', ss.length],
+  ].map(([k,v])=>`<div class="card"><div class="k" style="color:var(--muted);font-size:13px;font-weight:600">${k}</div><div style="font-size:28px;font-weight:800;margin-top:6px">${v}</div></div>`).join('');
+  renderQuota();
+}
+
+/* =====================================================
+   ODAK MOTORU (MediaPipe Face Landmarker)
+   ===================================================== */
+let landmarker=null;
+async function loadModel(){
+  if(landmarker) return landmarker;
+  $('loadMsg').textContent='Yapay zekâ modeli yükleniyor… (ilk seferde birkaç saniye sürebilir)';
+  const V = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
+  const files = await V.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
+  const opts = (delegate)=>({
+    baseOptions:{ modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task', delegate },
+    runningMode:'VIDEO', numFaces:1, outputFaceBlendshapes:true, outputFacialTransformationMatrixes:true
+  });
+  try{ landmarker = await V.FaceLandmarker.createFromOptions(files, opts('GPU')); }
+  catch(e){ landmarker = await V.FaceLandmarker.createFromOptions(files, opts('CPU')); }
+  $('loadMsg').textContent='';
+  return landmarker;
+}
+
+// 4x4 dönüşüm matrisinden yaw (yana) ve pitch (aşağı/yukarı) açısı
+function angles(d){
+  const r=(row,col)=>d[col*4+row];
+  const yaw   = Math.asin(Math.max(-1,Math.min(1,-r(2,0))))*180/Math.PI;
+  const pitch = Math.atan2(r(2,1), r(2,2))*180/Math.PI;
+  return { yaw, pitch };
+}
+const angDiff=(a,b)=>((a-b+540)%360)-180;
+
+/* Oturum durumu */
+let S=null, liveChart=null, sumChart=null, dayChart=null, subjChart=null;
+
+async function startSession(useCamera){
+  if(!isPro() && usedThisMonth() >= FREE_QUOTA_HOURS*3600){
+    toast('Bu ayki ücretsiz 8 saatlik kotan doldu — Pro\'ya geçebilirsin');
+    showTab('pro'); return;
+  }
+  const examType=$('examType').value;
+  let subject, targetSec=null, examLabel=null, questions=null;
+  if(mode==='exam'){
+    const mins=Math.max(1, parseInt($('examMin').value)||1);
+    targetSec=mins*60;
+    questions=parseInt($('examType').selectedOptions[0].dataset.q)||null;
+    if(examType.startsWith('B:')){
+      subject=examType.slice(2)+' Branş Denemesi'; examLabel='Branş';
+    } else {
+      subject=examType+' Denemesi'; examLabel=examType;
+    }
+  } else {
+    subject=$('subject').value;
+    if(timeMode==='timer') targetSec=Math.max(1, parseInt($('studyMin').value)||1)*60;
+  }
+  S = {
+    mode, sim:!useCamera,
+    subject, questions,
+    examType: mode==='exam'? examLabel : null,
+    examSec: targetSec,
+    start: performance.now(), date: new Date().toISOString(),
+    elapsed:0, focused:0, violations:0, timeline:'', counts:{focused:0,distracted:0,away:0,sleepy:0},
+    status:'focused', lastFace: performance.now(), eyesClosedSince:null, offSince:null,
+    baseline:null, calib:[], calibStart:null, lastVideoTime:-1, debug:'',
+    simEpisode:null, scoreSeries:[]
+  };
+
+  if(useCamera){
+    $('startCam').disabled=true;
+    try{
+      await loadModel();
+      const stream = await navigator.mediaDevices.getUserMedia({ video:{ width:640, height:480, facingMode:'user' }, audio:false });
+      $('video').srcObject=stream; await $('video').play();
+      S.stream=stream;
+    }catch(err){
+      console.error(err);
+      $('startCam').disabled=false;
+      $('loadMsg').textContent='Kamera ya da model açılamadı ('+(err.name||err.message)+'). İzin verdiğinden emin ol veya "Kamerasız demo"yu kullan.';
+      S=null; return;
+    }
+    $('startCam').disabled=false;
+  }
+
+  // Arayüz
+  $('setupView').style.display='none'; $('liveView').style.display='block';
+  $('simBox').style.display = S.sim?'grid':'none';
+  $('video').style.display = S.sim?'none':'block';
+  $('calib').style.display = S.sim?'none':'block';
+  $('liveTitle').textContent = S.subject;
+  $('liveSub').textContent = S.mode==='exam'
+    ? `Test modu · ${Math.round(S.examSec/60)} dakika · sınav ciddiyetinde takip`
+    : (S.examSec ? `Normal çalışma · ${Math.round(S.examSec/60)} dakika hedef · dikkat dağılınca uyarı alırsın` : 'Normal çalışma · kronometre · dikkat dağılınca uyarı alırsın');
+  $('timerLabel').textContent = S.examSec ? 'Kalan süre' : 'Geçen süre';
+  $('violLabel').textContent = S.mode==='exam' ? 'İhlal' : 'Uyarı';
+  setStatusUI('focused');
+
+  if(liveChart) liveChart.destroy();
+  liveChart = new Chart($('liveChart'), {
+    type:'line',
+    data:{ labels:[], datasets:[{ data:[], borderColor:'#5b3df5', backgroundColor:'rgba(91,61,245,.12)', fill:true, tension:.35, pointRadius:0, borderWidth:2 }]},
+    options:{ animation:false, maintainAspectRatio:false, plugins:{legend:{display:false},tooltip:{enabled:false}},
+      scales:{ x:{display:false}, y:{min:0,max:100,ticks:{callback:v=>v+'%',stepSize:50,font:{size:10}},grid:{color:'#eee'}} } }
+  });
+
+  S.tickTimer = setInterval(tick, 1000);
+  if(!S.sim) S.raf = requestAnimationFrame(loop);
+  tick(true);
+}
+
+function loop(){
+  if(!S || S.sim) return;
+  const v=$('video');
+  if(v.readyState>=2 && v.currentTime!==S.lastVideoTime){
+    S.lastVideoTime=v.currentTime;
+    const now=performance.now();
+    let res; try{ res=landmarker.detectForVideo(v, now); }catch(e){ res=null; }
+    if(res) processResult(res, now);
+  }
+  S.raf=requestAnimationFrame(loop);
+}
+
+function processResult(res, now){
+  if(res.faceLandmarks && res.faceLandmarks.length){
+    S.lastFace=now;
+    // Gözler
+    const cats=res.faceBlendshapes?.[0]?.categories||[];
+    const sc=n=>cats.find(c=>c.categoryName===n)?.score||0;
+    const blink=(sc('eyeBlinkLeft')+sc('eyeBlinkRight'))/2;
+    if(blink>EYE_CLOSED){ if(!S.eyesClosedSince) S.eyesClosedSince=now; } else S.eyesClosedSince=null;
+    // Kafa açısı
+    const m=res.facialTransformationMatrixes?.[0]?.data;
+    if(m){
+      const a=angles(m);
+      if(!S.baseline){
+        if(!S.calibStart) S.calibStart=now;
+        S.calib.push(a);
+        if(now-S.calibStart>CALIB_MS){
+          const ref=S.calib[0];
+          const avg=(k)=> ref[k] + S.calib.reduce((t,x)=>t+angDiff(x[k],ref[k]),0)/S.calib.length;
+          S.baseline={ yaw:avg('yaw'), pitch:avg('pitch') };
+          $('calib').style.display='none';
+        }
+        S.debug=`Kalibrasyon… göz: ${blink.toFixed(2)}`;
+      } else {
+        const dy=Math.abs(angDiff(a.yaw,S.baseline.yaw)), dp=Math.abs(angDiff(a.pitch,S.baseline.pitch));
+        if(dy>YAW_LIMIT || dp>PITCH_LIMIT){ if(!S.offSince) S.offSince=now; } else S.offSince=null;
+        S.debug=`Yana: ${dy.toFixed(0)}° · Aşağı/yukarı: ${dp.toFixed(0)}° · Göz kapanma: ${blink.toFixed(2)}`;
+      }
+    }
+  } else {
+    S.eyesClosedSince=null; S.offSince=null;
+    S.debug='Yüz algılanmadı';
+  }
+}
+
+function currentStatus(){
+  const now=performance.now();
+  if(S.sim){
+    // Kamerasız demo: arada bir rastgele odak kaybı simüle et
+    if(S.simEpisode && S.simEpisode.left>0){ S.simEpisode.left--; return S.simEpisode.type; }
+    S.simEpisode=null;
+    if(S.elapsed>8 && Math.random()<0.035){
+      const types=['distracted','distracted','away','sleepy'];
+      S.simEpisode={ type:types[Math.floor(Math.random()*types.length)], left:4+Math.floor(Math.random()*8) };
+      return S.simEpisode.type;
+    }
+    S.debug='Simülasyon modu';
+    return 'focused';
+  }
+  if(now-S.lastFace>AWAY_MS) return 'away';
+  if(S.eyesClosedSince && now-S.eyesClosedSince>SLEEPY_MS) return 'sleepy';
+  if(S.offSince && now-S.offSince>DISTRACT_MS) return 'distracted';
+  return 'focused';
+}
+
+function tick(first){
+  if(!S) return;
+  if(first!==true){
+    const st=currentStatus();
+    S.elapsed++;
+    S.timeline+=STATUS[st].code;
+    S.counts[st]++;
+    if(st==='focused') S.focused++;
+    if(st!=='focused' && S.status==='focused'){
+      S.violations++;
+      if(S.mode==='study'){ beep(); toast(ALERT_MSG[st]); }
+      else { toast('⚠️ İhlal kaydedildi: '+STATUS[st].text); }
+    }
+    if(st!==S.status) setStatusUI(st);
+    S.status=st;
+  }
+  const score = S.elapsed? Math.round(S.focused/S.elapsed*100) : 100;
+  $('timer').textContent = S.examSec ? fmt(S.examSec-S.elapsed) : fmt(S.elapsed);
+  $('liveScore').textContent = score+'%';
+  $('liveFocused').textContent = fmt(S.focused);
+  $('liveViol').textContent = S.violations;
+  $('liveQuota').textContent = isPro()? '∞' : fmtHM(Math.max(0, FREE_QUOTA_HOURS*3600 - usedThisMonth() - S.elapsed));
+  $('debug').textContent = S.debug;
+
+  if(first!==true){
+    liveChart.data.labels.push(S.elapsed);
+    liveChart.data.datasets[0].data.push(score);
+    if(liveChart.data.labels.length>300){ liveChart.data.labels.shift(); liveChart.data.datasets[0].data.shift(); }
+    liveChart.update('none');
+  }
+
+  if(S.examSec && S.elapsed>=S.examSec){ beep(); toast(S.mode==='exam' ? '⏰ Süre doldu! Kalemleri bırak.' : '🎉 Hedef süreni tamamladın!'); stopSession(); return; }
+  if(!isPro() && usedThisMonth()+S.elapsed >= FREE_QUOTA_HOURS*3600){ toast('Ücretsiz kota doldu — oturum kaydedildi'); stopSession(); }
+}
+
+function setStatusUI(st){
+  const p=$('statusPill');
+  p.className='status-pill '+STATUS[st].cls;
+  $('statusText').textContent=STATUS[st].text;
+  $('camWrap').style.borderColor=STATUS[st].color;
+}
+
+function stopSession(){
+  if(!S) return;
+  clearInterval(S.tickTimer); cancelAnimationFrame(S.raf);
+  if(S.stream) S.stream.getTracks().forEach(t=>t.stop());
+  $('video').srcObject=null;
+  const sess = {
+    id: Date.now(), date:S.date, mode:S.mode, subject:S.subject, examType:S.examType, questions:S.questions,
+    duration:S.elapsed, focused:S.focused, score: S.elapsed? Math.round(S.focused/S.elapsed*100):0,
+    violations:S.violations, counts:S.counts, timeline:S.timeline
+  };
+  S=null;
+  $('liveView').style.display='none'; $('setupView').style.display='block';
+  if(sess.duration>=3){
+    const all=getSessions(); all.unshift(sess); saveSessions(all);
+    showSummary(sess);
+  } else toast('Oturum çok kısa olduğu için kaydedilmedi');
+  renderHome();
+}
+
+$('startCam').addEventListener('click',()=>startSession(true));
+$('startSim').addEventListener('click',()=>startSession(false));
+$('stopBtn').addEventListener('click',stopSession);
+
+/* =====================================================
+   Oturum özeti
+   ===================================================== */
+function showSummary(s){
+  const d=new Date(s.date);
+  $('sumTitle').textContent = s.subject;
+  $('sumSub').textContent = d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'})+' · '+d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})+(s.mode==='exam'?' · Test modu':'');
+  const scoreColor = s.score>=80?'var(--ok)':s.score>=60?'#c27803':'var(--bad)';
+  $('sumStats').innerHTML = [
+    ['Odak skoru', `<span style="color:${scoreColor}">${s.score}%</span>`],
+    ['Toplam süre', fmt(s.duration)],
+    ['Odaklı süre', fmt(s.focused)],
+    [s.mode==='exam'?'İhlal':'Uyarı', s.violations],
+  ].map(([k,v])=>`<div class="stat"><div class="k">${k}</div><div class="v" style="font-size:26px">${v}</div></div>`).join('');
+
+  // Renkli şerit
+  const segs=[]; let cur=null, len=0;
+  for(const ch of s.timeline){ if(ch===cur) len++; else { if(cur) segs.push([cur,len]); cur=ch; len=1; } }
+  if(cur) segs.push([cur,len]);
+  $('sumStrip').innerHTML = segs.map(([c,l])=>`<i style="width:${l/s.timeline.length*100}%;background:${STATUS[CODE2[c]].color}" title="${STATUS[CODE2[c]].text}: ${l} sn"></i>`).join('');
+
+  // Odak grafiği (aralıklara bölünmüş)
+  const B=Math.max(10, Math.ceil(s.timeline.length/60));
+  const labels=[], vals=[];
+  for(let i=0;i<s.timeline.length;i+=B){
+    const part=s.timeline.slice(i,i+B);
+    labels.push(fmt(i)); vals.push(Math.round([...part].filter(c=>c==='f').length/part.length*100));
+  }
+  if(sumChart) sumChart.destroy();
+  sumChart = new Chart($('sumChart'),{
+    type:'line',
+    data:{labels, datasets:[{label:'Odak %', data:vals, borderColor:'#5b3df5', backgroundColor:'rgba(91,61,245,.12)', fill:true, tension:.3, pointRadius:0, borderWidth:2.5}]},
+    options:{maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{y:{min:0,max:100,ticks:{callback:v=>v+'%'}}, x:{ticks:{maxTicksLimit:8}}}}
+  });
+  renderResults(s, !s.results);
+  $('summaryModal').classList.add('show');
+}
+
+/* Test sonucu: Doğru / Yanlış / Boş (opsiyonel) — net = D - Y/4 */
+const calcNet = r => +(r.d - r.y/4).toFixed(2);
+// Eski kayıtlarda soru sayısı yoksa test adından bul
+function questionsFor(subject){
+  if(!subject) return null;
+  if(subject.startsWith('TYT Denemesi')) return EXAM_Q.TYT;
+  if(subject.startsWith('AYT Denemesi')) return EXAM_Q.AYT;
+  const b=BRANS.find(([n])=>subject.startsWith(n+' Branş'));
+  return b ? b[2] : null;
+}
+function resultText(r){ return `D ${r.d} · Y ${r.y} · B ${r.b} · <b>Net ${calcNet(r)}</b>`; }
+
+/* =====================================================
+   SINAV RUTİNİ — giriş alanları
+   ===================================================== */
+const RT_LEVELS = {
+  wake:      ['1 saatten az','1–2 saat','2–3 saat','3+ saat'],
+  breakfast: ['Yok','Hafif','Normal','Ağır'],
+  caffeine:  ['Yok','Çay','Kahve','Enerji içeceği'],
+};
+const RT_STYLE='width:100%;padding:11px;border-radius:12px;border:1px solid var(--line);font-size:15px;background:#fff';
+const rtField=(id,label,html)=>`<div><label class="f" style="margin-top:0;font-size:12px">${label}</label>${html}</div>`;
+const rtSelect=(id,opts,val)=>`<select id="${id}" style="${RT_STYLE}"><option value="">— seç —</option>${opts.map(o=>`<option ${o===val?'selected':''}>${o}</option>`).join('')}</select>`;
+function routineText(r){
+  return [ r.sleep!=null?`${r.sleep} sa uyku`:null, r.wake?`${r.wake} önce uyandı`:null,
+    r.breakfast?`Kahvaltı: ${r.breakfast}`:null, r.caffeine?`Kafein: ${r.caffeine}`:null, r.time?`Saat ${r.time}`:null ].filter(Boolean).join(' · ');
+}
+
+/* =====================================================
+   SINAV RUTİNİ — analiz
+   1) Her test türü için zamana karşı doğrusal gelişim trendi çıkarılır (en küçük kareler).
+   2) Her denemenin trende göre beklenenden farkı (artık) hesaplanır → "o günkü performans".
+   3) Rutin seçenekleri bu farkların ortalamasıyla karşılaştırılır.
+   Böylece "zaten gelişiyordum" etkisi rutine yazılmaz. Performans = net / soru sayısı × 100.
+   ===================================================== */
+const RT_MIN_EXAMS = 5;   // analiz için gereken en az deneme (sonuç + rutin girilmiş)
+const RT_MIN_GROUP = 2;   // bir seçeneğin "önerilebilir" olması için en az deneme
+const YKS_START = '10:15';
+const RT_FACTORS = [
+  { key:'sleep', name:'Uyku süresi', icon:'😴',
+    order:['6 saatten az','6–7 saat','7–8 saat','8+ saat'],
+    level:r=> r.sleep==null?null : r.sleep<6?'6 saatten az' : r.sleep<7?'6–7 saat' : r.sleep<8?'7–8 saat' : '8+ saat' },
+  { key:'wake', name:'Sınavdan önce uyanma', icon:'⏰', order:RT_LEVELS.wake, level:r=>r.wake||null },
+  { key:'breakfast', name:'Kahvaltı', icon:'🍳', order:RT_LEVELS.breakfast, level:r=>r.breakfast||null },
+  { key:'caffeine', name:'Kafein', icon:'☕', order:RT_LEVELS.caffeine, level:r=>r.caffeine||null },
+  { key:'time', name:'Sınav saati', icon:'🕙',
+    order:['10:00 öncesi','10:00–12:00','12:00–16:00','16:00 sonrası'],
+    level:r=>{ if(!r.time) return null; const h=parseInt(r.time); return h<10?'10:00 öncesi':h<12?'10:00–12:00':h<16?'12:00–16:00':'16:00 sonrası'; } },
+];
+
+function linFit(xs,ys){
+  const n=xs.length, mx=xs.reduce((a,b)=>a+b,0)/n, my=ys.reduce((a,b)=>a+b,0)/n;
+  let sxy=0,sxx=0; for(let i=0;i<n;i++){ sxy+=(xs[i]-mx)*(ys[i]-my); sxx+=(xs[i]-mx)**2; }
+  const b = sxx? sxy/sxx : 0; return { a: my-b*mx, b };
+}
+function routineAnalysis(src){
+  const ex=(src||getSessions()).filter(s=>s.mode==='exam' && s.results);
+  const byType={};
+  ex.forEach(s=>{ const q=s.questions||questionsFor(s.subject)||s.results.total; if(!q) return;
+    (byType[s.subject]=byType[s.subject]||[]).push({ s, pct: calcNet(s.results)/q*100, t:new Date(s.date).getTime()/864e5 }); });
+  const items=[]; const slopes=[];
+  Object.values(byType).forEach(list=>{
+    if(list.length<2) return;                       // tek denemeden trend çıkmaz
+    let fit;
+    if(list.length>=3){ fit=linFit(list.map(x=>x.t), list.map(x=>x.pct)); slopes.push(fit.b*7); }
+    else fit={ a:list.reduce((a,x)=>a+x.pct,0)/list.length, b:0 };
+    list.forEach(x=>{ const exp=fit.a+fit.b*x.t; items.push({...x, expected:exp, resid:x.pct-exp}); });
+  });
+  const withRt=items.filter(x=>x.s.routine);
+  const factors=RT_FACTORS.map(f=>{
+    const groups=f.order.map(lv=>{ const v=withRt.filter(x=>f.level(x.s.routine)===lv).map(x=>x.resid);
+      return { level:lv, n:v.length, mean: v.length? v.reduce((a,b)=>a+b,0)/v.length : null }; });
+    const cand=groups.filter(g=>g.n>=RT_MIN_GROUP).sort((a,b)=>b.mean-a.mean);
+    return { ...f, groups, best: cand[0]||null, worst: cand.length>1? cand[cand.length-1] : null };
+  });
+  const weeklyTrend = slopes.length? slopes.reduce((a,b)=>a+b,0)/slopes.length : null;
+  return { items: withRt.sort((a,b)=>b.t-a.t), factors, weeklyTrend, totalExams: ex.length };
+}
+// "+2.4" gibi net yüzde puanını TYT neti karşılığına çevir
+const toTytNet = p => (p*EXAM_Q.TYT/100);
+const sign = v => (v>=0?'+':'')+v.toFixed(1);
+function hhmmMinus(hhmm, hours){ let [h,m]=hhmm.split(':').map(Number); let t=h*60+m-Math.round(hours*60); t=((t%1440)+1440)%1440; return pad(Math.floor(t/60))+':'+pad(t%60); }
+const MID = { '6 saatten az':5.5,'6–7 saat':6.5,'7–8 saat':7.5,'8+ saat':8.5,'1 saatten az':0.75,'1–2 saat':1.5,'2–3 saat':2.5,'3+ saat':3.25 };
+/* Denemelerin ders bölümleri [ders, soru] — AYT'de alana göre değişir */
+const EXAM_SECTIONS = {
+  TYT: [['Türkçe',40],['Sosyal Bilimler',20],['Temel Matematik',40],['Fen Bilimleri',20]],
+  AYT: {
+    'Sayısal':      [['Matematik',40],['Fizik',14],['Kimya',13],['Biyoloji',13]],
+    'Eşit Ağırlık': [['Matematik',40],['Edebiyat',24],['Tarih-1',10],['Coğrafya-1',6]],
+    'Sözel':        [['Edebiyat',24],['Tarih-1',10],['Coğrafya-1',6],['Tarih-2',11],['Coğrafya-2',11],['Felsefe Grubu',12],['Din Kültürü',6]],
+  },
+};
+function sectionsFor(s, alan){
+  if(s.subject.startsWith('TYT Denemesi')) return EXAM_SECTIONS.TYT;
+  if(s.subject.startsWith('AYT Denemesi')) return EXAM_SECTIONS.AYT[alan||'Sayısal'];
+  return null;
+}
+function sectionTable(r){
+  return `<table style="margin-top:10px;font-size:13px;background:#fff;border-radius:12px;overflow:hidden"><thead><tr><th>Ders</th><th>D</th><th>Y</th><th>B</th><th>Net</th></tr></thead><tbody>${
+    r.sections.map(x=>`<tr><td><b>${x.name}</b> <span style="color:var(--muted)">(${x.q})</span></td><td>${x.d}</td><td>${x.y}</td><td>${x.b}</td><td class="score">${calcNet(x)}</td></tr>`).join('')
+  }<tr style="background:var(--bg)"><td><b>Toplam</b></td><td><b>${r.d}</b></td><td><b>${r.y}</b></td><td><b>${r.b}</b></td><td class="score">${calcNet(r)}</td></tr></tbody></table>`;
+}
+function renderResults(s, editing){
+  const box=$('sumResults');
+  if(s.mode!=='exam'){ box.style.display='none'; return; }
+  box.style.display='block';
+  if(!editing && s.results){
+    box.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+      <div style="flex:1;min-width:260px"><div style="font-weight:800;margin-bottom:4px">📝 Test sonucu${s.results.alan?` · ${s.results.alan}`:''}</div><div style="font-size:18px">${resultText(s.results)}</div>
+        ${s.results.sections? sectionTable(s.results) : ''}
+        <div style="font-size:13px;color:var(--muted);margin-top:8px">${s.routine ? '🌙 '+routineText(s.routine) : '🌙 Sınav öncesi rutin girilmedi'}</div></div>
+      <button class="btn ghost sm" id="resEdit" style="background:#fff">✏️ Düzenle</button></div>`;
+    $('resEdit').addEventListener('click',()=>renderResults(s,true));
+    return;
+  }
+  const isAYT = s.subject.startsWith('AYT Denemesi');
+  let alan = s.results?.alan || 'Sayısal';
+  const hasSec = !!sectionsFor(s, alan);
+  const total = s.questions || questionsFor(s.subject);   // testin soru sayısı
+  const r=s.results||{d:'',y:'',b:''};
+  const NUM='width:100%;padding:9px;border-radius:10px;border:1px solid var(--line);font-size:15px;font-weight:700';
+  const inp=(id,label,val,ro)=>`<div><label class="f" style="margin-top:0">${label}</label><input type="number" min="0" ${total?`max="${total}"`:''} id="${id}" value="${val}" placeholder="0" ${ro?'readonly tabindex="-1"':''} style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);font-size:16px;font-weight:700;${ro?'background:#f3f2f8;color:var(--muted)':''}"></div>`;
+
+  box.innerHTML=`<div style="font-weight:800;margin-bottom:4px">📝 Sonuçlarını gir <span style="font-weight:600;color:var(--muted);font-size:13px">(opsiyonel)</span></div>
+    <div style="color:var(--muted);font-size:13px;margin-bottom:12px">${hasSec?'Her ders için doğru ve yanlışı gir, boş otomatik hesaplanır. ':total?`Bu test <b>${total} soru</b>. Doğru ve yanlışı gir, boş otomatik hesaplanır. `:''}Net otomatik hesaplanır (4 yanlış 1 doğruyu götürür).</div>
+    ${isAYT?`<div style="margin-bottom:10px"><label class="f" style="margin-top:0">Alan</label><div class="seg" id="alanSeg">${Object.keys(EXAM_SECTIONS.AYT).map(a=>`<button data-alan="${a}" class="${a===alan?'on':''}">${a}</button>`).join('')}</div></div>`:''}
+    <div id="secWrap">${hasSec? '' : `<div class="grid g3" style="gap:10px">${inp('resD','✅ Doğru',r.d)}${inp('resY','❌ Yanlış',r.y)}${inp('resB', total?'⬜ Boş (otomatik)':'⬜ Boş', r.b, !!total)}</div>`}</div>
+    <div style="margin-top:16px;padding-top:14px;border-top:1px dashed #cfc6ff">
+      <div style="font-weight:800">🌙 Sınav öncesi rutin <span style="font-weight:600;color:var(--muted);font-size:13px">(opsiyonel — sana en uygun rutini bulmak için)</span></div>
+      <div class="grid g3" style="gap:10px;margin-top:10px">
+        ${rtField('rtSleep','😴 Kaç saat uyudun?', `<input type="number" id="rtSleep" min="0" max="14" step="0.5" placeholder="ör. 7.5" value="${s.routine?.sleep??''}" style="${RT_STYLE}">`)}
+        ${rtField('rtWake','⏰ Sınavdan kaç saat önce uyandın?', rtSelect('rtWake', RT_LEVELS.wake, s.routine?.wake))}
+        ${rtField('rtTime','🕙 Sınav başlangıç saati', `<input type="time" id="rtTime" value="${s.routine?.time || new Date(s.date).toTimeString().slice(0,5)}" style="${RT_STYLE}">`)}
+        ${rtField('rtBf','🍳 Kahvaltı', rtSelect('rtBf', RT_LEVELS.breakfast, s.routine?.breakfast))}
+        ${rtField('rtCaf','☕ Kafein', rtSelect('rtCaf', RT_LEVELS.caffeine, s.routine?.caffeine))}
+      </div>
+    </div>
+    <div id="resErr" style="color:var(--bad);font-size:13px;font-weight:700;margin-top:8px;min-height:18px"></div>
+    <div style="display:flex;gap:8px;margin-top:4px;align-items:center;flex-wrap:wrap">
+      <button class="btn sm" id="resSave">Kaydet</button>
+      <button class="btn ghost sm" id="resSkip" style="background:#fff">Şimdilik geç</button>
+      <span id="resNet" style="margin-left:auto;font-weight:800"></span>
+    </div>`;
+
+  const num=id=>Math.max(0,parseInt($(id)?.value)||0);
+  let secs=null;
+  function drawSections(){
+    secs=sectionsFor(s, alan);
+    const prev = (s.results?.sections && (s.results.alan||'Sayısal')===alan) ? s.results.sections : null;
+    $('secWrap').innerHTML=`<table style="background:#fff;border-radius:12px;overflow:hidden"><thead><tr><th>Ders</th><th style="width:80px">✅ D</th><th style="width:80px">❌ Y</th><th style="width:60px">⬜ B</th><th style="width:60px">Net</th></tr></thead><tbody>${
+      secs.map(([n,q],i)=>`<tr><td><b>${n}</b> <span style="color:var(--muted);font-size:12px">${q} soru</span></td>
+        <td><input type="number" min="0" max="${q}" id="sd_${i}" value="${prev?.[i]?.d??''}" placeholder="0" style="${NUM}"></td>
+        <td><input type="number" min="0" max="${q}" id="sy_${i}" value="${prev?.[i]?.y??''}" placeholder="0" style="${NUM}"></td>
+        <td id="sb_${i}" style="color:var(--muted);font-weight:700"></td><td id="sn_${i}" class="score"></td></tr>`).join('')
+    }<tr style="background:var(--bg)"><td><b>Toplam</b> <span style="color:var(--muted);font-size:12px">${secs.reduce((a,x)=>a+x[1],0)} soru</span></td><td id="st_d" class="score"></td><td id="st_y" class="score"></td><td id="st_b" class="score"></td><td id="st_n" class="score"></td></tr></tbody></table>`;
+    secs.forEach((_,i)=>['sd_','sy_'].forEach(p=>$(p+i).addEventListener('input',upd)));
+  }
+  const readSec=()=>secs.map(([name,q],i)=>{ const d=num('sd_'+i), y=num('sy_'+i); return { name, q, d, y, b:q-d-y }; });
+  const read=()=>{
+    if(secs){ const L=readSec(); const t={ d:L.reduce((a,x)=>a+x.d,0), y:L.reduce((a,x)=>a+x.y,0), b:L.reduce((a,x)=>a+Math.max(0,x.b),0) }; return { ...t, sections:L, alan: isAYT? alan : undefined, total:L.reduce((a,x)=>a+x.q,0) }; }
+    const d=num('resD'), y=num('resY'); return { d, y, b: total ? total-d-y : num('resB'), total };
+  };
+  const valid=()=>{
+    const x=read();
+    if(secs){ const bad=x.sections.filter(z=>z.d+z.y>z.q); return bad.length? bad.map(z=>`${z.name}: D + Y en fazla ${z.q} olabilir`).join(' · ') : ''; }
+    if(total && x.d+x.y>total) return `Doğru + yanlış en fazla ${total} olabilir (şu an ${x.d+x.y}).`;
+    return '';
+  };
+  function upd(){
+    const x=read(), err=valid();
+    if(secs){
+      x.sections.forEach((z,i)=>{ const ok=z.d+z.y<=z.q; $('sb_'+i).textContent=ok?z.b:'!'; $('sn_'+i).textContent=ok?calcNet(z):''; $('sb_'+i).style.color=ok?'var(--muted)':'var(--bad)'; });
+      $('st_d').textContent=x.d; $('st_y').textContent=x.y; $('st_b').textContent=err?'':x.b; $('st_n').textContent=err?'':calcNet(x);
+    } else if(total) $('resB').value = err ? '' : x.b;
+    $('resErr').textContent=err;
+    $('resSave').disabled=!!err;
+    $('resNet').textContent = err ? '' : `Net: ${calcNet(x)}${x.total?` / ${x.total}`:''}`;
+  }
+  if(hasSec) drawSections(); else ['resD','resY','resB'].forEach(id=>$(id).addEventListener('input',upd));
+  document.querySelectorAll('#alanSeg button').forEach(b=>b.addEventListener('click',()=>{
+    alan=b.dataset.alan; document.querySelectorAll('#alanSeg button').forEach(x=>x.classList.toggle('on',x===b)); drawSections(); upd();
+  }));
+  upd();
+  $('resSave').addEventListener('click',()=>{
+    if(valid()) return;
+    const res={...read(), net:0, at:new Date().toISOString()}; res.net=calcNet(res);
+    // Rutin (en az bir alan doluysa kaydedilir)
+    const sl=$('rtSleep').value, rt={ sleep: sl===''?null:Math.max(0,parseFloat(sl)), wake:$('rtWake').value||null,
+      breakfast:$('rtBf').value||null, caffeine:$('rtCaf').value||null, time:$('rtTime').value||null };
+    const hasRt = rt.sleep!=null || rt.wake || rt.breakfast || rt.caffeine;
+    const all=getSessions(); const i=all.findIndex(x=>x.id===s.id);
+    if(i>=0){ all[i].results=res; all[i].questions=res.total||all[i].questions; all[i].routine = hasRt? rt : null; saveSessions(all); }
+    s.results=res; s.questions=res.total||s.questions; s.routine = hasRt? rt : null; toast('📝 Sonuç kaydedildi — Net '+res.net);
+    renderResults(s,false); renderHistory();
+  });
+  $('resSkip').addEventListener('click',()=>{ s.results ? renderResults(s,false) : (box.style.display='none'); });
+}
+$('closeSummary').addEventListener('click',()=>$('summaryModal').classList.remove('show'));
+$('summaryModal').addEventListener('click',e=>{ if(e.target.id==='summaryModal') $('summaryModal').classList.remove('show'); });
+
+/* =====================================================
+   Geçmiş
+   ===================================================== */
+function renderHistory(){
+  const ss=getSessions();
+  if(!ss.length){ $('historyTable').innerHTML='<div class="empty">Henüz oturum yok. "Çalış" sekmesinden ilk oturumunu başlat ya da Veli/Koç sekmesinden demo verisi yükle.</div>'; return; }
+  $('historyTable').innerHTML = `<table><thead><tr><th>Tarih</th><th>Ders</th><th>Tür</th><th>Süre</th><th>Odaklı</th><th>Skor</th><th>Uyarı/İhlal</th><th>Test sonucu</th></tr></thead><tbody>${
+    ss.map(s=>{ const d=new Date(s.date); const c=s.score>=80?'var(--ok)':s.score>=60?'#c27803':'var(--bad)';
+      return `<tr class="click" data-id="${s.id}"><td>${d.toLocaleDateString('tr-TR',{day:'2-digit',month:'short'})} ${d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})}</td><td><b>${s.subject}</b></td><td><span class="tag ${s.mode==='exam'?'exam':''}">${s.mode==='exam'?'Deneme':'Çalışma'}</span></td><td>${fmt(s.duration)}</td><td>${fmt(s.focused)}</td><td class="score" style="color:${c}">${s.score}%</td><td>${s.violations}</td><td style="font-size:13px">${s.mode!=='exam' ? '<span style="color:var(--muted)">—</span>' : s.results ? resultText(s.results) : '<span style="color:var(--brand);font-weight:700">+ Sonuç gir</span>'}</td></tr>`; }).join('')
+  }</tbody></table>`;
+  document.querySelectorAll('#historyTable tr.click').forEach(tr=>tr.addEventListener('click',()=>{
+    const s=getSessions().find(x=>String(x.id)===tr.dataset.id); if(s) showSummary(s);
+  }));
+}
+
+/* =====================================================
+   Veli / Koç
+   ===================================================== */
+let netChart=null, coachNetChart=null, routineCharts=[];
+let role='parent';
+document.querySelectorAll('#roleSeg button').forEach(b=>b.addEventListener('click',()=>{
+  role=b.dataset.role;
+  document.querySelectorAll('#roleSeg button').forEach(x=>x.classList.toggle('on',x===b));
+  renderReport();
+}));
+const card=(k,v,sub)=>`<div class="card"><div style="color:var(--muted);font-size:13px;font-weight:600">${k}</div><div style="font-size:28px;font-weight:800;margin-top:6px">${v}</div>${sub?`<div style="font-size:12px;color:var(--muted);margin-top:4px">${sub}</div>`:''}</div>`;
+const badge=(txt,bg,fg)=>`<span style="background:${bg};color:${fg};padding:6px 12px;border-radius:999px;font-weight:700;font-size:13px;white-space:nowrap">${txt}</span>`;
+const daysAgo=d=>Math.max(0,Math.floor((Date.now()-new Date(d).getTime())/864e5));
+
+function renderReport(){
+  $('parentView').style.display = role==='parent'?'block':'none';
+  $('coachView').style.display  = role==='coach'?'block':'none';
+  $('coachPage').style.display='none'; $('coachList').style.display='block';
+  if(role==='parent') renderParent(); else renderCoach();
+}
+
+/* ---------- Veli görünümü ---------- */
+function renderParent(){
+  const ss=getSessions();
+  const now=Date.now(), since=now-7*864e5, since2=now-14*864e5;
+  const week=ss.filter(s=>new Date(s.date).getTime()>=since);
+  const prev=ss.filter(s=>{ const t=new Date(s.date).getTime(); return t>=since2 && t<since; });
+  const tot=week.reduce((a,s)=>a+s.duration,0), foc=week.reduce((a,s)=>a+s.focused,0);
+  const prevTot=prev.reduce((a,s)=>a+s.duration,0);
+  const avg=week.length? Math.round(week.reduce((a,s)=>a+s.score,0)/week.length):0;
+  const exams=week.filter(s=>s.mode==='exam');
+
+  // Üst bilgi
+  const last=ss[0];
+  $('parentMeta').innerHTML = `Kod: <b>${studentCode()}</b> · ${last? 'Son çalışma: '+(daysAgo(last.date)===0?'bugün':daysAgo(last.date)+' gün önce') : 'Henüz çalışma yok'}`;
+  const st = !week.length ? ['Bu hafta çalışma yok','var(--badSoft)','var(--bad)'] : avg>=80 && tot>=5*3600 ? ['Harika gidiyor','var(--okSoft)','var(--ok)'] : avg>=65 ? ['Yolunda','var(--brandSoft)','var(--brand)'] : ['Desteğe ihtiyacı var','var(--warnSoft)','#c27803'];
+  $('parentBadge').innerHTML = badge(...st);
+
+  // Günlük veriler
+  const days=[], totals=[], focs=[];
+  for(let i=6;i>=0;i--){
+    const d=new Date(); d.setDate(d.getDate()-i);
+    days.push(d.toLocaleDateString('tr-TR',{weekday:'short'}));
+    const list=ss.filter(s=>new Date(s.date).toDateString()===d.toDateString());
+    totals.push(+(list.reduce((a,s)=>a+s.duration,0)/3600).toFixed(2));
+    focs.push(+(list.reduce((a,s)=>a+s.focused,0)/3600).toFixed(2));
+  }
+  const bySub={}; week.filter(s=>s.mode==='study').forEach(s=>bySub[s.subject]=(bySub[s.subject]||0)+s.duration/60);
+  const entries=Object.entries(bySub).sort((a,b)=>b[1]-a[1]);
+
+  // Otomatik özet cümleleri
+  const lines=[];
+  if(!week.length) lines.push(['⚠️','Bu hafta hiç çalışma kaydı yok. Öğrencinizle kısa bir sohbet iyi olabilir.']);
+  else {
+    const ch = prevTot? Math.round((tot-prevTot)/prevTot*100) : null;
+    lines.push(['⏱️',`Bu hafta toplam <b>${fmtHM(tot)}</b> çalıştı${ch!==null?` — geçen haftaya göre <b style="color:${ch>=0?'var(--ok)':'var(--bad)'}">${ch>=0?'%'+ch+' daha fazla':'%'+Math.abs(ch)+' daha az'}</b>`:''}.`]);
+    lines.push(['🎯',`Ortalama odak skoru <b>%${avg}</b>. ${avg>=80?'Çalışırken dikkati çok iyi.':avg>=65?'Odak fena değil, gelişmeye açık.':'Çalışırken dikkati sık dağılıyor; telefonu başka odada tutmayı konuşabilirsiniz.'}`]);
+    if(entries.length) lines.push(['📚',`En çok <b>${entries[0][0]}</b> çalıştı (${Math.round(entries[0][1])} dk)${entries.length>1?`; en az <b>${entries[entries.length-1][0]}</b>`:''}.`]);
+    const zero=totals.filter(t=>t===0).length;
+    if(zero) lines.push(['📅',`Son 7 günün <b>${zero}</b> gününde hiç çalışmadı.`]);
+  }
+  const tyt=ss.filter(s=>s.subject==='TYT Denemesi'&&s.results).sort((a,b)=>new Date(b.date)-new Date(a.date));
+  if(tyt.length) lines.push(['📈',`Son TYT neti <b>${calcNet(tyt[0].results)}</b>${tyt[1]?` (bir öncekinden ${sign(calcNet(tyt[0].results)-calcNet(tyt[1].results))})`:''}.`]);
+  $('weekSummary').innerHTML = lines.map(([i,t])=>`<div style="display:flex;gap:10px;align-items:flex-start;background:var(--bg);padding:12px 14px;border-radius:12px;font-size:15px"><span>${i}</span><span>${t}</span></div>`).join('');
+
+  $('repStats').innerHTML=[
+    card('Toplam çalışma', fmtHM(tot)), card('Odaklı süre', fmtHM(foc)),
+    card('Ortalama odak', week.length? avg+'%':'—'), card('Oturum / deneme', `${week.length} / ${exams.length}`)
+  ].join('');
+
+  if(dayChart) dayChart.destroy();
+  dayChart=new Chart($('dayChart'),{type:'bar',
+    data:{labels:days,datasets:[
+      {label:'Odaklı',data:focs,backgroundColor:'#5b3df5',borderRadius:6},
+      {label:'Odak dışı',data:totals.map((t,i)=>+(t-focs[i]).toFixed(2)),backgroundColor:'#d9d3ff',borderRadius:6}]},
+    options:{maintainAspectRatio:false,scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,beginAtZero:true}},plugins:{legend:{position:'bottom'}}}});
+
+  if(subjChart) subjChart.destroy();
+  subjChart=new Chart($('subjChart'),{type:'bar',
+    data:{labels:entries.map(e=>e[0]),datasets:[{data:entries.map(e=>Math.round(e[1])),backgroundColor:'#8b6cff',borderRadius:6}]},
+    options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true},y:{grid:{display:false}}}}});
+
+  // Net gelişimi (TYT ve AYT denemeleri)
+  const gen=ss.filter(s=>(s.subject==='TYT Denemesi'||s.subject==='AYT Denemesi')&&s.results).sort((a,b)=>new Date(a.date)-new Date(b.date));
+  if(netChart) netChart.destroy();
+  netChart=new Chart($('netChart'),{type:'line',
+    data:{labels:gen.map(s=>new Date(s.date).toLocaleDateString('tr-TR',{day:'2-digit',month:'short'})),
+      datasets:[
+        {label:'TYT net',data:gen.map(s=>s.subject==='TYT Denemesi'?calcNet(s.results):null),borderColor:'#5b3df5',backgroundColor:'#5b3df5',spanGaps:true,tension:.3},
+        {label:'AYT net',data:gen.map(s=>s.subject==='AYT Denemesi'?calcNet(s.results):null),borderColor:'#d6336c',backgroundColor:'#d6336c',spanGaps:true,tension:.3}]},
+    options:{maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},scales:{y:{beginAtZero:true}}}});
+
+  $('examList').innerHTML = exams.length ? `<table><thead><tr><th>Tarih</th><th>Test</th><th>Odak</th><th>İhlal</th><th>D/Y/B</th><th>Net</th></tr></thead><tbody>${
+    exams.map(s=>`<tr><td>${new Date(s.date).toLocaleDateString('tr-TR',{day:'2-digit',month:'short'})}</td><td><span class="tag exam">${s.subject.replace(' Denemesi','')}</span></td><td class="score">${s.score}%</td><td>${s.violations}</td><td>${s.results?`${s.results.d}/${s.results.y}/${s.results.b}`:'—'}</td><td class="score">${s.results?calcNet(s.results):'—'}</td></tr>`).join('')}</tbody></table>`
+    : '<div class="empty">Bu hafta deneme sınavı yok.</div>';
+
+  $('studentCode').textContent=studentCode();
+  const links=LS.get('focess_links',[]);
+  $('links').innerHTML = links.length ? links.map(l=>`<div style="padding:8px 0;border-top:1px solid var(--line)">${l.type==='coach'?'🎓':'👪'} <b>${l.name}</b> — <span style="color:var(--ok)">bağlı</span>${l.type==='coach'?` · koç tarafından Pro tanımlandı (₺${PRICE_COACH}/ay)`:' · ücretsiz (öğrenci planına dahil)'}</div>`).join('') : '<span style="color:var(--muted)">Henüz bağlı veli/koç yok.</span>';
+
+  // Rutin özeti
+  const A=routineAnalysis(); const best=A.factors.filter(f=>f.best);
+  $('parentRoutine').innerHTML = A.items.length>=RT_MIN_EXAMS && best.length
+    ? `<p style="color:var(--muted);font-size:14px;margin-bottom:10px">${A.items.length} denemeye göre öğrencinizin en iyi performans gösterdiği sınav öncesi rutin:</p>
+       <div style="display:grid;gap:8px">${best.map(f=>`<div style="display:flex;justify-content:space-between;background:var(--bg);padding:10px 12px;border-radius:10px;font-size:14px"><span>${f.icon} ${f.name}</span><b>${f.best.level}</b></div>`).join('')}</div>
+       <button class="btn ghost sm" style="margin-top:12px" id="goRoutine">Detaylı analiz →</button>`
+    : `<div class="empty" style="padding:20px">Yeterli veri yok. Öğrenci denemelerden sonra rutinini girdikçe burada en uygun sınav rutini görünecek.</div>`;
+  $('goRoutine')?.addEventListener('click',()=>showTab('routine'));
+}
+$('addParent').addEventListener('click',()=>{ const l=LS.get('focess_links',[]); l.push({type:'parent',name:'Ayşe Hanım (Anne)'}); LS.set('focess_links',l); toast('👪 Davet gönderildi ve onaylandı (demo)'); renderReport(); });
+$('addCoach').addEventListener('click',()=>{ const l=LS.get('focess_links',[]); l.push({type:'coach',name:'Mehmet Hoca (Koç)'}); LS.set('focess_links',l); toast('🎓 Koç bağlandı (demo)'); renderReport(); });
+
+/* ---------- Koç paneli ---------- */
+const FAKE_STUDENTS=[
+  {code:'FCS-7K2M', name:'Elif K.',   area:'Sayısal', hours:14.5, focus:86, nets:[62,65,68,71,74], last:0},
+  {code:'FCS-B4TQ', name:'Burak T.',  area:'EA',      hours:6.2,  focus:58, nets:[55,53,50,52,49], last:3},
+  {code:'FCS-Z9AA', name:'Zeynep A.', area:'Sayısal', hours:11.0, focus:79, nets:[70,72,71,75,78], last:1},
+  {code:'FCS-KD31', name:'Kerem D.',  area:'Sözel',   hours:3.1,  focus:64, nets:[48,47,51,46],    last:5},
+  {code:'FCS-SY08', name:'Selin Y.',  area:'EA',      hours:9.4,  focus:91, nets:[80,82,85,84,88], last:0},
+];
+let coachSel=null;
+function myStudentRow(){
+  const ss=getSessions(), since=Date.now()-7*864e5, week=ss.filter(s=>new Date(s.date).getTime()>=since);
+  const nets=ss.filter(s=>s.subject==='TYT Denemesi'&&s.results).sort((a,b)=>new Date(a.date)-new Date(b.date)).map(s=>calcNet(s.results));
+  return { code:studentCode(), name:'Demo öğrenci (bu hesap)', area:'Sayısal', me:true,
+    hours:+(week.reduce((a,s)=>a+s.duration,0)/3600).toFixed(1),
+    focus: week.length? Math.round(week.reduce((a,s)=>a+s.score,0)/week.length):0,
+    nets, last: ss.length? daysAgo(ss[0].date) : 99 };
+}
+function coachStudents(){
+  // Sahte öğrencilerin netleri, detay sayfasındaki ders ders denemelerden hesaplanır (tablo ile detay tutarlı olsun)
+  const fakes=[...FAKE_STUDENTS, ...LS.get('focess_coach_students',[])].map(stu=>({ ...stu,
+    nets: fakeSessions(stu).filter(s=>s.subject==='TYT Denemesi').reverse().map(s=>calcNet(s.results)),
+    hours: +(fakeSessions(stu).filter(s=>new Date(s.date).getTime()>=Date.now()-7*864e5).reduce((a,s)=>a+s.duration,0)/3600).toFixed(1) }));
+  return [myStudentRow(), ...fakes];
+}
+function stuStatus(s){
+  const tr = s.nets.length>1 ? s.nets[s.nets.length-1]-s.nets[0] : 0;
+  if(s.hours<5 || s.last>=3 || tr<0) return ['Risk','var(--badSoft)','var(--bad)'];
+  if(s.focus<70) return ['Takip et','var(--warnSoft)','#c27803'];
+  return ['İyi','var(--okSoft)','var(--ok)'];
+}
+function renderCoach(){
+  const list=coachStudents(), pro=LS.get('focess_coach_pro',{});
+  const risk=list.filter(s=>stuStatus(s)[0]==='Risk').length;
+  const proCount=Object.values(pro).filter(Boolean).length;
+  $('coachStats').innerHTML=[
+    card('Öğrenci', list.length),
+    card('Ortalama odak', Math.round(list.reduce((a,s)=>a+s.focus,0)/list.length)+'%'),
+    card('Dikkat gerektiren', `<span style="color:${risk?'var(--bad)':'var(--ok)'}">${risk}</span>`, 'düşük çalışma, düşen net veya uzun süre pasif'),
+    card('Aylık Pro maliyeti', '₺'+proCount*PRICE_COACH, `${proCount} öğrenci × ₺${PRICE_COACH}`),
+  ].join('');
+  $('coachTable').innerHTML=`<table><thead><tr><th>Öğrenci</th><th>Alan</th><th>Bu hafta</th><th>Odak</th><th>Son TYT</th><th>Trend</th><th>Son aktif</th><th>Durum</th><th>Pro</th></tr></thead><tbody>${
+    list.map(s=>{ const tr=s.nets.length>1? s.nets[s.nets.length-1]-s.nets[0] : null; const st=stuStatus(s);
+      return `<tr class="click" data-code="${s.code}" style="${coachSel===s.code?'background:var(--brandSoft)':''}"><td><b>${s.name}</b><div style="font-size:12px;color:var(--muted)">${s.code}</div></td><td>${s.area}</td><td>${s.hours} sa</td><td class="score">${s.focus}%</td><td class="score">${s.nets.length? s.nets[s.nets.length-1] : '—'}</td>
+        <td style="font-weight:800;color:${tr==null?'var(--muted)':tr>=0?'var(--ok)':'var(--bad)'}">${tr==null?'—':(tr>=0?'▲ ':'▼ ')+sign(tr)}</td>
+        <td>${s.last>=99?'—':s.last===0?'bugün':s.last+' gün önce'}</td><td>${badge(...st)}</td><td>${pro[s.code]?'<span class="pro-badge">PRO</span>':'—'}</td></tr>`; }).join('')
+  }</tbody></table>`;
+  document.querySelectorAll('#coachTable tr.click').forEach(tr=>tr.addEventListener('click',()=>{ coachSel=tr.dataset.code; renderCoach(); }));
+  if(!coachSel) coachSel=list[0].code;
+  renderCoachDetail(list.find(s=>s.code===coachSel)||list[0]);
+}
+function renderCoachDetail(s){
+  const pro=LS.get('focess_coach_pro',{}), notes=LS.get('focess_coach_notes',{}), st=stuStatus(s);
+  $('coachDetail').innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <div><h2 style="margin:0">${s.name}</h2><div style="color:var(--muted);font-size:14px">${s.code} · ${s.area}</div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${badge(...st)}
+        <button class="btn ghost sm" id="cdReport">📊 Detaylı rapor →</button>
+        <button class="btn sm ${pro[s.code]?'ghost':''}" id="cdPro">${pro[s.code]?'Pro\'yu kaldır':`Pro tanımla (₺${PRICE_COACH}/ay)`}</button>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div><div style="font-weight:700;margin-bottom:8px">TYT net gelişimi</div><div style="height:200px"><canvas id="coachNetChart"></canvas></div></div>
+      <div>
+        <div class="grid g2" style="gap:10px">
+          <div class="stat"><div class="k">Bu hafta</div><div class="v">${s.hours} sa</div></div>
+          <div class="stat"><div class="k">Odak</div><div class="v">${s.focus}%</div></div>
+        </div>
+        <label class="f">📝 Koç notu (sadece sen görürsün)</label>
+        <textarea id="cdNote" rows="4" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);font-family:inherit;font-size:14px" placeholder="ör. Paragraf hızına çalışalım, haftaya 2 TYT denemesi">${notes[s.code]||''}</textarea>
+        <div style="display:flex;gap:8px;margin-top:8px"><button class="btn sm dark" id="cdSave">Notu kaydet</button><button class="btn ghost sm" id="cdMsg">💬 Öğrenciye mesaj</button></div>
+      </div>
+    </div>`;
+  if(coachNetChart) coachNetChart.destroy();
+  coachNetChart=new Chart($('coachNetChart'),{type:'line',
+    data:{labels:s.nets.map((_,i)=>'Deneme '+(i+1)),datasets:[{data:s.nets,borderColor:'#5b3df5',backgroundColor:'rgba(91,61,245,.12)',fill:true,tension:.3}]},
+    options:{maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:false}}}});
+  $('cdPro').addEventListener('click',()=>{ const p=LS.get('focess_coach_pro',{}); p[s.code]=!p[s.code]; LS.set('focess_coach_pro',p); toast(p[s.code]?`🎉 ${s.name} için Pro tanımlandı (demo)`:'Pro kaldırıldı'); renderCoach(); });
+  $('cdSave').addEventListener('click',()=>{ const n=LS.get('focess_coach_notes',{}); n[s.code]=$('cdNote').value; LS.set('focess_coach_notes',n); toast('Not kaydedildi'); });
+  $('cdMsg').addEventListener('click',()=>toast(`💬 ${s.name} adlı öğrenciye mesaj gönderildi (demo)`));
+  $('cdReport').addEventListener('click',()=>openStudentPage(s.code));
+}
+/* ---------- Koç: öğrenci detay sayfası ---------- */
+let pageCharts=[];
+// Sahte öğrenciler için her seferinde aynı çıkan (koda bağlı) rastgele sayı üreteci
+function rng(str){ let h=1779033703^str.length; for(const c of str){ h=Math.imul(h^c.charCodeAt(0),3432918353); h=h<<13|h>>>19; }
+  return ()=>{ h=Math.imul(h^h>>>16,2246822507); h=Math.imul(h^h>>>13,3266489909); h^=h>>>16; return (h>>>0)/4294967296; }; }
+const fakeCache={};
+function fakeSessions(stu){
+  if(fakeCache[stu.code]) return fakeCache[stu.code];
+  const R=rng(stu.code), pk=a=>a[Math.floor(R()*a.length)], out=[]; let id=1;
+  const subs=['TYT Matematik','TYT Türkçe','TYT Fen','Fizik','Kimya','AYT Matematik','Biyoloji','Paragraf / Problem','🔀 Karışık'];
+  const now=new Date();
+  // Son 2 haftanın çalışmaları (bu hafta toplamı tabloda yazan saate eşit)
+  for(let w=0;w<2;w++){
+    const target=(w===0?stu.hours:stu.hours*(0.7+R()*0.6))*3600; let used=0;
+    while(target-used>=600){
+      const dur=Math.min(target-used,(25+Math.floor(R()*65))*60);
+      const d=new Date(); d.setDate(d.getDate()-(w===0 ? Math.min(6, stu.last+Math.floor(R()*(7-Math.min(stu.last,6)))) : 8+Math.floor(R()*6))); d.setHours(15+Math.floor(R()*6),Math.floor(R()*60));
+      if(d>now) d.setDate(d.getDate()-1);
+      const sc=Math.max(30,Math.min(99,Math.round(stu.focus+(R()-.5)*14)));
+      out.push({id:id++,date:d.toISOString(),mode:'study',subject:pk(subs),duration:dur,focused:Math.round(dur*sc/100),score:sc,violations:Math.floor(R()*6),timeline:'',fake:true});
+      used+=dur;
+    }
+  }
+  // TYT denemeleri: ders ders sonuç + rutin; her öğrencinin bir zayıf dersi var
+  const weak=Math.floor(R()*4);
+  stu.nets.forEach((target,i)=>{
+    const d=new Date(); d.setDate(d.getDate()-(stu.last+(stu.nets.length-1-i)*5)); d.setHours(10,15);
+    const pct=target/EXAM_Q.TYT*100;
+    const L=EXAM_SECTIONS.TYT.map(([name,q],k)=>{ const p=Math.max(5,Math.min(97,pct+(k===weak?-18:6)+(R()-.5)*8));
+      let y=Math.round(q*(0.08+R()*0.08)), dd=Math.round(p*q/100+y/4); if(dd+y>q) y=Math.max(0,q-dd); dd=Math.min(dd,q-y); return {name,q,d:dd,y,b:q-dd-y}; });
+    const r={d:L.reduce((a,x)=>a+x.d,0),y:L.reduce((a,x)=>a+x.y,0),b:L.reduce((a,x)=>a+x.b,0),sections:L,total:EXAM_Q.TYT}; r.net=calcNet(r);
+    const sc=Math.max(30,Math.min(99,Math.round(stu.focus+(R()-.5)*10)));
+    out.push({id:id++,date:d.toISOString(),mode:'exam',subject:'TYT Denemesi',examType:'TYT',questions:EXAM_Q.TYT,duration:160*60,focused:Math.round(160*60*sc/100),score:sc,violations:Math.floor(R()*10),timeline:'',fake:true,
+      results:r, routine:{sleep:pk([6,6.5,7,7.5,8,8.5]),wake:pk(RT_LEVELS.wake),breakfast:pk(RT_LEVELS.breakfast),caffeine:pk(RT_LEVELS.caffeine),time:'10:15'}});
+  });
+  out.sort((a,b)=>new Date(b.date)-new Date(a.date));
+  return fakeCache[stu.code]=out;
+}
+function sessionsOf(stu){ return stu.me ? getSessions() : fakeSessions(stu); }
+
+function openStudentPage(code){
+  const stu=coachStudents().find(s=>s.code===code); if(!stu) return;
+  $('coachList').style.display='none'; $('coachPage').style.display='block';
+  renderStudentPage(stu); window.scrollTo({top:0,behavior:'smooth'});
+}
+function closeStudentPage(){ $('coachPage').style.display='none'; $('coachList').style.display='block'; renderCoach(); }
+
+function renderStudentPage(stu){
+  pageCharts.forEach(c=>c.destroy()); pageCharts=[];
+  const ss=sessionsOf(stu), pro=LS.get('focess_coach_pro',{}), notes=LS.get('focess_coach_notes',{}), st=stuStatus(stu);
+  const now=Date.now(), since=now-7*864e5, since2=now-14*864e5;
+  const week=ss.filter(s=>new Date(s.date).getTime()>=since);
+  const prev=ss.filter(s=>{ const t=new Date(s.date).getTime(); return t>=since2&&t<since; });
+  const tot=week.reduce((a,s)=>a+s.duration,0), foc=week.reduce((a,s)=>a+s.focused,0), prevTot=prev.reduce((a,s)=>a+s.duration,0);
+  const avg=week.length? Math.round(week.reduce((a,s)=>a+s.score,0)/week.length):0;
+  const exams=ss.filter(s=>s.mode==='exam'&&s.results).sort((a,b)=>new Date(b.date)-new Date(a.date));
+
+  // Günlük + ders verisi
+  const days=[], totals=[], focs=[];
+  for(let i=6;i>=0;i--){ const d=new Date(); d.setDate(d.getDate()-i); days.push(d.toLocaleDateString('tr-TR',{weekday:'short'}));
+    const l=ss.filter(s=>new Date(s.date).toDateString()===d.toDateString());
+    totals.push(+(l.reduce((a,s)=>a+s.duration,0)/3600).toFixed(2)); focs.push(+(l.reduce((a,s)=>a+s.focused,0)/3600).toFixed(2)); }
+  const bySub={}; week.filter(s=>s.mode==='study').forEach(s=>bySub[s.subject]=(bySub[s.subject]||0)+s.duration/60);
+  const subE=Object.entries(bySub).sort((a,b)=>b[1]-a[1]);
+
+  // Ders bazında net başarısı (son 5 TYT, net/soru %)
+  const tytS=exams.filter(s=>s.subject==='TYT Denemesi'&&s.results.sections).slice(0,5);
+  const secAvg=EXAM_SECTIONS.TYT.map(([n,q])=>{ const v=tytS.map(s=>s.results.sections.find(x=>x.name===n)).filter(Boolean);
+    return { n, q, pct: v.length? v.reduce((a,x)=>a+calcNet(x)/x.q*100,0)/v.length : null, net: v.length? v.reduce((a,x)=>a+calcNet(x),0)/v.length : null }; });
+  const weakest=secAvg.filter(x=>x.pct!=null).sort((a,b)=>a.pct-b.pct)[0];
+
+  // Koç için özet cümleleri
+  const L=[];
+  if(!week.length) L.push(['⚠️','Bu hafta hiç çalışma kaydı yok — iletişime geçmek iyi olabilir.']);
+  else {
+    const ch=prevTot? Math.round((tot-prevTot)/prevTot*100):null;
+    L.push(['⏱️',`Bu hafta <b>${fmtHM(tot)}</b> çalıştı${ch!==null?` (geçen haftaya göre <b style="color:${ch>=0?'var(--ok)':'var(--bad)'}">${ch>=0?'+':''}%${ch}</b>)`:''}.`]);
+    L.push(['🎯',`Ortalama odak <b>%${avg}</b>${avg<70?' — oturumlarda dikkat sık dağılıyor.':'.'}`]);
+    if(subE.length) L.push(['📚',`En çok <b>${subE[0][0]}</b>${subE.length>1?`, en az <b>${subE[subE.length-1][0]}</b>`:''} çalıştı.`]);
+  }
+  const nets=exams.filter(s=>s.subject==='TYT Denemesi').map(s=>calcNet(s.results));
+  if(nets.length>1) L.push(['📈',`Son TYT neti <b>${nets[0]}</b>, ilk denemeye göre <b style="color:${nets[0]-nets[nets.length-1]>=0?'var(--ok)':'var(--bad)'}">${sign(nets[0]-nets[nets.length-1])}</b>.`]);
+  if(weakest) L.push(['🧩',`En zayıf ders: <b>${weakest.n}</b> (ortalama ${weakest.net.toFixed(1)} / ${weakest.q} net). Haftalık plana ek tekrar önerilir.`]);
+  if(stu.last>=3) L.push(['⏳',`<b>${stu.last} gündür</b> uygulamayı kullanmadı.`]);
+
+  const A=routineAnalysis(ss), best=A.factors.filter(f=>f.best);
+  const initials=stu.name.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase();
+
+  $('coachPage').innerHTML=`
+    <button class="btn ghost sm" id="spBack" style="margin-bottom:14px">← Öğrencilerim</button>
+    <div class="card" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px">
+      <div style="width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff;font-size:22px;font-weight:800">${initials}</div>
+      <div style="flex:1;min-width:200px"><div style="font-weight:800;font-size:22px">${stu.name}</div>
+        <div style="color:var(--muted);font-size:14px">${stu.code} · ${stu.area} · son aktif: ${stu.last>=99?'—':stu.last===0?'bugün':stu.last+' gün önce'}</div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${badge(...st)}
+        <button class="btn ghost sm" id="spMsg">💬 Mesaj</button>
+        <button class="btn ghost sm" id="spParent">👪 Veliye rapor gönder</button>
+        <button class="btn sm ${pro[stu.code]?'ghost':''}" id="spPro">${pro[stu.code]?'Pro\'yu kaldır':`Pro tanımla (₺${PRICE_COACH}/ay)`}</button></div>
+    </div>
+    <div class="card" style="margin-bottom:18px"><h2>📋 Koç özeti</h2><div style="display:grid;gap:10px">${L.map(([i,t])=>`<div style="display:flex;gap:10px;background:var(--bg);padding:12px 14px;border-radius:12px;font-size:15px"><span>${i}</span><span>${t}</span></div>`).join('')}</div></div>
+    <div class="grid g4">${card('Bu hafta',fmtHM(tot))}${card('Odaklı süre',fmtHM(foc))}${card('Ortalama odak',week.length?avg+'%':'—')}${card('Deneme sayısı',exams.length, nets.length?'son TYT: '+nets[0]:'')}</div>
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card"><h2>Günlük çalışma (saat)</h2><div style="height:220px"><canvas id="spDay"></canvas></div></div>
+      <div class="card"><h2>Derslere göre (dakika)</h2><div style="height:220px"><canvas id="spSub"></canvas></div></div>
+    </div>
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card"><h2>📈 TYT net gelişimi</h2><div style="height:220px"><canvas id="spNet"></canvas></div></div>
+      <div class="card"><h2>🧩 TYT ders bazında başarı</h2><p style="color:var(--muted);font-size:13px;margin:-8px 0 8px">Son ${tytS.length} denemenin ortalaması (net / soru)</p><div style="height:190px"><canvas id="spSec"></canvas></div></div>
+    </div>
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card"><h2>Son denemeler</h2>${exams.length? `<table><thead><tr><th>Tarih</th><th>Test</th><th>Odak</th><th>D/Y/B</th><th>Net</th></tr></thead><tbody>${
+        exams.slice(0,6).map(s=>`<tr><td>${new Date(s.date).toLocaleDateString('tr-TR',{day:'2-digit',month:'short'})}</td><td><span class="tag exam">${s.subject.replace(' Denemesi','')}</span></td><td class="score">${s.score}%</td><td>${s.results.d}/${s.results.y}/${s.results.b}</td><td class="score">${calcNet(s.results)}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">Henüz deneme yok.</div>'}</div>
+      <div class="card"><h2>🌙 Sınav rutini</h2>${A.items.length>=RT_MIN_EXAMS&&best.length
+        ? `<div style="display:grid;gap:8px">${best.map(f=>`<div style="display:flex;justify-content:space-between;background:var(--bg);padding:10px 12px;border-radius:10px;font-size:14px"><span>${f.icon} ${f.name}</span><b>${f.best.level}</b></div>`).join('')}</div>`
+        : `<div class="empty" style="padding:20px">Rutin analizi için en az ${RT_MIN_EXAMS} deneme gerekli (şu an ${A.items.length}).</div>`}
+        <label class="f">📝 Koç notu (sadece sen görürsün)</label>
+        <textarea id="spNote" rows="3" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);font-family:inherit;font-size:14px" placeholder="ör. ${weakest?weakest.n+' tekrarı, ':''}haftaya 2 TYT denemesi">${notes[stu.code]||''}</textarea>
+        <button class="btn sm dark" id="spSave" style="margin-top:8px">Notu kaydet</button></div>
+    </div>`;
+
+  pageCharts.push(new Chart($('spDay'),{type:'bar',data:{labels:days,datasets:[{label:'Odaklı',data:focs,backgroundColor:'#5b3df5',borderRadius:6},{label:'Odak dışı',data:totals.map((t,i)=>+(t-focs[i]).toFixed(2)),backgroundColor:'#d9d3ff',borderRadius:6}]},
+    options:{maintainAspectRatio:false,scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,beginAtZero:true}},plugins:{legend:{position:'bottom'}}}}));
+  pageCharts.push(new Chart($('spSub'),{type:'bar',data:{labels:subE.map(e=>e[0]),datasets:[{data:subE.map(e=>Math.round(e[1])),backgroundColor:'#8b6cff',borderRadius:6}]},
+    options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true},y:{grid:{display:false}}}}}));
+  const tytAll=exams.filter(s=>s.subject==='TYT Denemesi').slice().reverse();
+  pageCharts.push(new Chart($('spNet'),{type:'line',data:{labels:tytAll.map(s=>new Date(s.date).toLocaleDateString('tr-TR',{day:'2-digit',month:'short'})),
+    datasets:[{data:tytAll.map(s=>calcNet(s.results)),borderColor:'#5b3df5',backgroundColor:'rgba(91,61,245,.12)',fill:true,tension:.3}]},
+    options:{maintainAspectRatio:false,plugins:{legend:{display:false}}}}));
+  pageCharts.push(new Chart($('spSec'),{type:'bar',data:{labels:secAvg.map(x=>x.n),datasets:[{data:secAvg.map(x=>x.pct==null?null:+x.pct.toFixed(1)),
+    backgroundColor:secAvg.map(x=>weakest&&x.n===weakest.n?'#f2a3a3':'#8b6cff'),borderRadius:6}]},
+    options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`%${c.raw} · ort. ${secAvg[c.dataIndex].net?.toFixed(1)} / ${secAvg[c.dataIndex].q} net`}}},scales:{x:{min:0,max:100,ticks:{callback:v=>'%'+v}},y:{grid:{display:false}}}}}));
+
+  $('spBack').addEventListener('click',closeStudentPage);
+  $('spMsg').addEventListener('click',()=>toast(`💬 ${stu.name} adlı öğrenciye mesaj gönderildi (demo)`));
+  $('spParent').addEventListener('click',()=>toast(`👪 Haftalık rapor ${stu.name} adlı öğrencinin velisine gönderildi (demo)`));
+  $('spPro').addEventListener('click',()=>{ const p=LS.get('focess_coach_pro',{}); p[stu.code]=!p[stu.code]; LS.set('focess_coach_pro',p); toast(p[stu.code]?`🎉 ${stu.name} için Pro tanımlandı (demo)`:'Pro kaldırıldı'); renderStudentPage(stu); });
+  $('spSave').addEventListener('click',()=>{ const n=LS.get('focess_coach_notes',{}); n[stu.code]=$('spNote').value; LS.set('focess_coach_notes',n); toast('Not kaydedildi'); });
+}
+
+$('coachAdd').addEventListener('click',()=>{
+  const code=$('coachCode').value.trim().toUpperCase();
+  if(!/^FCS-[A-Z0-9]{4}$/.test(code)){ toast('Kod FCS-XXXX biçiminde olmalı'); return; }
+  if(coachStudents().some(s=>s.code===code)){ toast('Bu öğrenci zaten listede'); return; }
+  const names=['Ahmet','Defne','Mert','Ece','Can','İrem'], b=40+Math.floor(Math.random()*40);
+  const l=LS.get('focess_coach_students',[]);
+  l.push({code, name:names[Math.floor(Math.random()*names.length)]+' '+code.slice(4,5)+'.', area:['Sayısal','EA','Sözel'][Math.floor(Math.random()*3)],
+    hours:+(3+Math.random()*12).toFixed(1), focus:55+Math.floor(Math.random()*40), nets:[b,b+2,b+1,b+4].map(x=>x+Math.floor(Math.random()*4)), last:Math.floor(Math.random()*4)});
+  LS.set('focess_coach_students',l); $('coachCode').value=''; coachSel=code;
+  toast('📩 Davet gönderildi, öğrenci onayladı (demo)'); renderCoach();
+});
+
+/* =====================================================
+   Sınav rutini sayfası
+   ===================================================== */
+function renderRoutine(){
+  routineCharts.forEach(c=>c.destroy()); routineCharts=[];
+  const A=routineAnalysis(), body=$('routineBody');
+  if(A.items.length<RT_MIN_EXAMS){
+    body.innerHTML=`<div class="card"><div class="empty">
+      <div style="font-size:40px">🌙</div>
+      <h2 style="margin-top:10px">Henüz yeterli veri yok</h2>
+      <p style="max-width:520px;margin:0 auto 16px">Her denemeden sonra özet ekranında <b>sonucunu</b> ve <b>sınav öncesi rutinini</b> (uyku, uyanma, kahvaltı, kafein, saat) gir. En az ${RT_MIN_EXAMS} deneme olunca sana en uygun sınav rutinini hesaplarız. Şu an: <b>${A.items.length}</b>.</p>
+      <button class="btn" id="rtSeed">🎬 Demo deneme verisi yükle</button></div></div>`;
+    $('rtSeed').addEventListener('click',()=>{ seedDemo(); renderRoutine(); });
+    return;
+  }
+  const best=A.factors.filter(f=>f.best);
+  const sleepB=A.factors.find(f=>f.key==='sleep').best, wakeB=A.factors.find(f=>f.key==='wake').best;
+  const bf=A.factors.find(f=>f.key==='breakfast').best, caf=A.factors.find(f=>f.key==='caffeine').best;
+  const wakeAt = wakeB? hhmmMinus(YKS_START, MID[wakeB.level]) : null;
+  const bedAt  = wakeAt && sleepB? hhmmMinus(wakeAt, MID[sleepB.level]) : null;
+
+  body.innerHTML=`
+    <div class="grid g4" style="margin-bottom:18px">
+      ${card('Analize giren deneme', A.items.length, `toplam ${A.totalExams} sonuçlu deneme`)}
+      ${card('Gelişim trendin', A.weeklyTrend==null?'—':`${sign(A.weeklyTrend)}%`, 'haftalık, net/soru oranı · analizden çıkarıldı')}
+      ${card('En etkili faktör', (()=>{ const f=[...best].filter(f=>f.worst).sort((a,b)=>(b.best.mean-b.worst.mean)-(a.best.mean-a.worst.mean))[0]; return f? f.icon+' '+f.name : '—'; })())}
+      ${card('YKS başlangıcı', YKS_START, 'TYT ve AYT oturumları')}
+    </div>
+
+    <div class="hero" style="margin-bottom:18px">
+      <div class="hero-card">
+        <div class="glow"></div>
+        <div style="font-weight:700;opacity:.85">🏆 Sana en uygun sınav rutini</div>
+        <div style="display:grid;gap:10px;margin-top:16px;position:relative">
+          ${best.map(f=>`<div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.14);padding:12px 14px;border-radius:12px">
+            <span>${f.icon} ${f.name}</span><span style="text-align:right"><b style="font-size:17px">${f.best.level}</b><br><small style="opacity:.8">${sign(toTytNet(f.best.mean))} TYT neti etkisi · ${f.best.n} deneme</small></span></div>`).join('')}
+        </div>
+      </div>
+      <div class="card">
+        <h2>📅 YKS günü planın</h2>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:14px">Sınav ${YKS_START}'te başlıyor. En iyi denemelerine göre:</p>
+        <div style="display:grid;gap:10px">
+          ${bedAt?`<div class="stat"><div class="k">🛏️ Önceki gece yat</div><div class="v">${bedAt}</div></div>`:''}
+          ${wakeAt?`<div class="stat"><div class="k">⏰ Kalk</div><div class="v">${wakeAt}</div></div>`:''}
+          ${bf?`<div class="stat"><div class="k">🍳 Kahvaltı</div><div class="v">${bf.level}</div></div>`:''}
+          ${caf?`<div class="stat"><div class="k">☕ Kafein</div><div class="v">${caf.level}</div></div>`:''}
+        </div>
+      </div>
+    </div>
+
+    <h2>Faktör bazında etki</h2>
+    <p style="color:var(--muted);font-size:14px;margin:-6px 0 14px">Çubuklar: o seçenekle girdiğin denemelerde, gelişim trendine göre beklenenden ortalama kaç TYT neti daha iyi/kötü yaptığın.</p>
+    <div class="grid g3" id="rtCharts">${A.factors.map(f=>`<div class="card"><div style="font-weight:800;margin-bottom:8px">${f.icon} ${f.name}</div><div style="height:180px"><canvas id="rtc_${f.key}"></canvas></div></div>`).join('')}
+      <div class="card" style="background:var(--brandSoft);border:none">
+        <div style="font-weight:800;margin-bottom:8px">🔬 Nasıl hesaplıyoruz?</div>
+        <p style="font-size:13px;line-height:1.55;color:#3b3560">Netlerin zamanla zaten artıyor. Bu yüzden önce her sınav türü için gelişim trendini (doğrusal regresyon) çıkarıyoruz. Sonra her denemede trende göre beklenenden ne kadar iyi ya da kötü yaptığına bakıyoruz ve bu farkı rutin seçenekleriyle karşılaştırıyoruz. Böylece "son denemelerde zaten daha iyiydim" etkisi rutine yazılmıyor.<br><br><b>Not:</b> Bu bir ilişki, kesin bir neden-sonuç değil; deneme sayısı arttıkça sonuçlar güvenilir hale gelir. Bir seçenek en az ${RT_MIN_GROUP} denemede görülmeden önerilmez.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h2>Deneme rutin kaydı</h2>
+      <table><thead><tr><th>Tarih</th><th>Test</th><th>Net</th><th>Beklenen</th><th>Fark</th><th>Rutin</th></tr></thead><tbody>${
+        A.items.map(x=>{ const q=x.s.questions||questionsFor(x.s.subject); const exp=x.expected*q/100, diff=calcNet(x.s.results)-exp;
+          return `<tr class="click" data-id="${x.s.id}"><td>${new Date(x.s.date).toLocaleDateString('tr-TR',{day:'2-digit',month:'short'})}</td><td><span class="tag exam">${x.s.subject.replace(' Denemesi','')}</span></td><td class="score">${calcNet(x.s.results)}</td><td>${exp.toFixed(1)}</td>
+            <td class="score" style="color:${diff>=0?'var(--ok)':'var(--bad)'}">${sign(diff)}</td><td style="font-size:12px;color:var(--muted)">${routineText(x.s.routine)}</td></tr>`; }).join('')
+      }</tbody></table>
+    </div>`;
+
+  A.factors.forEach(f=>{
+    const g=f.groups;
+    routineCharts.push(new Chart($('rtc_'+f.key),{type:'bar',
+      data:{labels:g.map(x=>x.level),datasets:[{data:g.map(x=>x.mean==null?null:+toTytNet(x.mean).toFixed(2)),
+        backgroundColor:g.map(x=>x.mean==null?'#ddd': f.best&&x.level===f.best.level?'#16a34a': x.mean>=0?'#8b6cff':'#f2a3a3'),borderRadius:6}]},
+      options:{maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${sign(c.raw)} TYT neti · ${g[c.dataIndex].n} deneme`}}},
+        scales:{y:{ticks:{callback:v=>sign(+v)}},x:{ticks:{font:{size:10}},grid:{display:false}}}}}));
+  });
+  document.querySelectorAll('#routineBody tr.click').forEach(tr=>tr.addEventListener('click',()=>{
+    const s=getSessions().find(x=>String(x.id)===tr.dataset.id); if(s) showSummary(s);
+  }));
+}
+
+/* =====================================================
+   Demo verisi
+   ===================================================== */
+function genTimeline(sec, quality){
+  let t=''; while(t.length<sec){
+    const run=Math.floor(30+Math.random()*400*quality);
+    t+='f'.repeat(run);
+    if(Math.random()<.9){ const c=['d','d','a','s'][Math.floor(Math.random()*4)]; t+=c.repeat(Math.floor(8+Math.random()*60)); }
+  }
+  return t.slice(0,sec);
+}
+function mkSession(id, d, mode, subject, dur, extra){
+  const tl=genTimeline(dur, .6+Math.random()*.8);
+  const counts={focused:0,distracted:0,away:0,sleepy:0}; let viol=0, prev='f';
+  for(const c of tl){ counts[CODE2[c]]++; if(c!=='f'&&prev==='f') viol++; prev=c; }
+  return { id, date:d.toISOString(), mode, subject, duration:dur, focused:counts.focused, score:Math.round(counts.focused/dur*100), violations:viol, counts, timeline:tl, demo:true, ...extra };
+}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const gauss=()=>{ let u=0,v=0; while(!u)u=Math.random(); while(!v)v=Math.random(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); };
+function seedDemo(){
+  const out=[]; let id=Date.now();
+  // Son 7 günün normal çalışmaları
+  const subs=['TYT Matematik','TYT Türkçe','Fizik','Kimya','AYT Matematik','Biyoloji','Paragraf / Problem','🔀 Karışık'];
+  for(let i=0;i<10;i++){
+    const d=new Date(); d.setDate(d.getDate()-Math.floor(Math.random()*7)); d.setHours(15+Math.floor(Math.random()*7), Math.floor(Math.random()*60));
+    if(d>new Date()) d.setDate(d.getDate()-1);   // gelecekte oturum olmasın
+    out.push(mkSession(id++, d, 'study', pick(subs), (25+Math.floor(Math.random()*65))*60, {examType:null}));
+  }
+  // Son ~60 günün denemeleri: gelişim trendi + rutin etkisi + gürültü (demo için gizli "gerçek" etkiler)
+  const EFF={ sleep:{'6 saatten az':-7,'6–7 saat':-1,'7–8 saat':5,'8+ saat':2}, wake:{'1 saatten az':-5,'1–2 saat':1,'2–3 saat':4,'3+ saat':0},
+    breakfast:{'Yok':-3,'Hafif':3,'Normal':1,'Ağır':-4}, caffeine:{'Yok':0,'Çay':2,'Kahve':1,'Enerji içeceği':-3}, time:{'10:00 öncesi':0,'10:00–12:00':3,'12:00–16:00':-1,'16:00 sonrası':-4} };
+  const plan=[['TYT Denemesi',EXAM_Q.TYT,EXAM_MIN.TYT,44,'TYT'],['AYT Denemesi',EXAM_Q.AYT,EXAM_MIN.AYT,34,'AYT'],['TYT Matematik Branş Denemesi',40,45,52,'Branş']];
+  for(let k=0;k<18;k++){
+    const [subject,q,mins,base,et]= k%3===2 ? plan[2] : k%2? plan[1] : plan[0];
+    const dAgo=60-Math.round(k*3.3); const d=new Date(); d.setDate(d.getDate()-dAgo);
+    const time=pick(['09:00','10:15','10:15','10:15','11:00','14:00','17:30']);
+    d.setHours(+time.slice(0,2), +time.slice(3));
+    const rt={ sleep:pick([5.5,6,6.5,7,7.5,7.5,8,8.5,9]), wake:pick(RT_LEVELS.wake), breakfast:pick(RT_LEVELS.breakfast), caffeine:pick(RT_LEVELS.caffeine), time };
+    let pct = base + 0.3*(60-dAgo) + RT_FACTORS.reduce((a,f)=>a+(EFF[f.key][f.level(rt)]||0),0) + gauss()*2.5;
+    pct=Math.max(5,Math.min(95,pct));
+    const mkPart=(qq,p)=>{ p=Math.max(3,Math.min(97,p)); let y=Math.round(qq*(0.10+Math.random()*0.08)); let dd=Math.round(p*qq/100+y/4);
+      if(dd+y>qq){ y=Math.max(0,qq-dd); } dd=Math.min(dd,qq-y); return {d:dd,y,b:qq-dd-y}; };
+    const secs = et==='TYT'? EXAM_SECTIONS.TYT : et==='AYT'? EXAM_SECTIONS.AYT['Sayısal'] : null;
+    let r;
+    if(secs){
+      const L=secs.map(([name,qq])=>({name,q:qq,...mkPart(qq, pct+gauss()*8)}));
+      r={ d:L.reduce((a,x)=>a+x.d,0), y:L.reduce((a,x)=>a+x.y,0), b:L.reduce((a,x)=>a+x.b,0), sections:L, alan: et==='AYT'?'Sayısal':undefined };
+    } else r=mkPart(q,pct);
+    r.net=calcNet(r); r.total=q;
+    out.push(mkSession(id++, d, 'exam', subject, mins*60-Math.floor(Math.random()*600), {examType:et, questions:q, results:r, routine:rt}));
+  }
+  const all=getSessions().concat(out).sort((a,b)=>new Date(b.date)-new Date(a.date));
+  saveSessions(all); toast('Demo verisi yüklendi (kotadan düşmez)'); renderQuota();
+}
+$('seedBtn').addEventListener('click',()=>{ seedDemo(); renderReport(); });
+$('clearBtn').addEventListener('click',()=>{ if(confirm('Tüm oturumlar silinsin mi?')){ saveSessions([]); ['focess_links','focess_coach_students','focess_coach_pro','focess_coach_notes'].forEach(k=>LS.set(k,k==='focess_links'||k==='focess_coach_students'?[]:{})); renderReport(); renderQuota(); toast('Veriler temizlendi'); } });
+
+/* =====================================================
+   Pro / Fiyatlar
+   ===================================================== */
+function renderPro(){
+  const used=usedThisMonth(), max=FREE_QUOTA_HOURS*3600, pro=isPro();
+  $('proUsage').textContent = pro ? 'Pro — sınırsız' : `${fmtHM(used)} / ${FREE_QUOTA_HOURS} saat`;
+  $('proBar').style.width = pro ? '100%' : Math.min(100,used/max*100)+'%';
+  const plans=[
+    {id:null, name:'Ücretsiz', amt:'₺0', per:'', feats:[`Ayda ${FREE_QUOTA_HOURS} saat odak takibi`,'Canlı uyarılar','Oturum özeti','Kota her ayın 1\'inde yenilenir']},
+    {id:'monthly', name:'Pro Aylık', amt:'₺'+PRICE_MONTHLY, per:'/ay', feats:['Sınırsız odak takibi','TYT/AYT deneme modu','Detaylı analizler','Veli raporu dahil']},
+    {id:'yks', name:'Pro — YKS\'ye kadar', amt:'₺'+PRICE_UNTIL_YKS, per:' tek ödeme', hl:true, ribbon:'En avantajlı', feats:['Pro\'nun her şeyi','Sınava kadar tek ödeme','Aylığa göre çok daha ucuz','Veli ücretsiz eklenir']},
+    {id:'coach', name:'Koç', amt:'₺'+PRICE_COACH, per:'/öğrenci/ay', feats:['Koç paneli','Öğrenci koduyla bağlan','Öğrencilere indirimli Pro tanımla','Haftalık raporlar']},
+  ];
+  $('plans').innerHTML = plans.map(p=>{
+    const active = (p.id===null && !pro) || (pro && pro===p.id);
+    return `<div class="card price ${p.hl?'hl':''}">${p.ribbon?`<span class="ribbon">${p.ribbon}</span>`:''}
+      <div style="font-weight:800">${p.name}</div><div class="amt">${p.amt}<small>${p.per}</small></div>
+      <ul>${p.feats.map(f=>`<li>${f}</li>`).join('')}</ul>
+      ${active? `<button class="btn ghost" style="width:100%" disabled>Mevcut planın</button>`
+        : p.id? `<button class="btn ${p.hl?'':'dark'}" style="width:100%" data-plan="${p.id}">${p.id==='coach'?'Koç olarak başla':'Pro\'ya geç'}</button>`
+        : `<button class="btn ghost" style="width:100%" data-plan="free">Ücretsize dön</button>`}
+    </div>`;
+  }).join('');
+  document.querySelectorAll('#plans [data-plan]').forEach(b=>b.addEventListener('click',()=>{
+    const id=b.dataset.plan;
+    if(id==='free'){ LS.set('focess_pro',null); toast('Ücretsiz plana dönüldü (demo)'); }
+    else { LS.set('focess_pro',id); toast('🎉 Ödeme başarılı (demo) — Pro aktif!'); }
+    renderPro(); renderQuota();
+  }));
+}
+
+/* Başlangıç */
+renderHome();
+</script>
+</body>
+</html>

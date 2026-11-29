@@ -13,7 +13,7 @@ export const OLAY_ETIKET: Record<string, string> = {
   telefon: "Telefona yöneldi",
   masadan_kalkti: "Masadan kalktı",
   yuz_kayip: "Yüzü ekrandan çıktı",
-  yana_bakti: "Başı yana dönük kaldı",
+  yana_bakti: "Sık sık başını yana çevirdi",
   bas_hareketi: "Başını sık sık aşağı yukarı oynattı",
 }
 
